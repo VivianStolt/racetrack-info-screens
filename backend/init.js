@@ -7,6 +7,7 @@ import * as eventHandlers from './socket/events.js';
 
 export function initServer() {
 	const app = express();
+	console.log(config.DIST_PATH);
 	app.use(express.static(config.DIST_PATH));
 	app.use(express.json());
 
