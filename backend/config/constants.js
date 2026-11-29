@@ -11,7 +11,11 @@ export const WRONG_KEY_DELAY_MS = 500;
 export const PORT = 3000;
 export const FRONTEND_PORT = 5173;
 
-export const DIST_PATH = path.join(import.meta.dirname, 'frontend', 'dist');
+export const DIST_PATH = path.join(
+	import.meta.dirname,
+	'../../frontend',
+	'dist',
+);
 export const RACE_DURATION_MS =
 	process.env.NODE_ENV === 'development'
 		? 1 * 60 * 1000 /* 1min */
