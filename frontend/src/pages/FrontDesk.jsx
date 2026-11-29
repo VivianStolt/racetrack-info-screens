@@ -1,10 +1,22 @@
+import { useState } from 'react';
+import { SessionCard } from '../components/SessionCard.jsx';
 import { SESSIONS } from '../mocks/sessions.js';
 
-function FrontDesk(card) {
+export const FrontDesk = () => {
+	const [selectedSessionId, setSelectedSessionId] = useState(undefined);
 	const sessionItems = SESSIONS.map((session) => (
-		<li key={session.id}>{card({ session })}</li>
+		<li key={session.id}>
+			<SessionCard session={session} onSelect={setSelectedSessionId} />
+		</li>
 	));
-	return <ul>{sessionItems}</ul>;
-}
+	const selectedSession = SESSIONS.find(
+		(session) => session.id === selectedSessionId,
+	);
+	return (
+		<>
+			{selectedSessionId && <p>{selectedSession?.name}</p>}
 
-export default FrontDesk;
+			<ul>{sessionItems}</ul>
+		</>
+	);
+};
