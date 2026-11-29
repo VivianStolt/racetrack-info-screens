@@ -1,11 +1,11 @@
-import LoginForm from './LoginForm.jsx';
+import { LoginForm } from './LoginForm.jsx';
 
-function RequireLogin({
+export const RequireLogin = ({
 	loggedInStation,
 	thisStation,
 	onLoggedInStation,
 	children,
-}) {
+}) => {
 	const loggedIn = loggedInStation === thisStation;
 	return loggedIn ? (
 		children
@@ -15,6 +15,4 @@ function RequireLogin({
 			thisStation={thisStation}
 		/>
 	);
-}
-
-export default RequireLogin;
+};

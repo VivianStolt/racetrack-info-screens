@@ -1,4 +1,4 @@
-function StationRadio({ stations }) {
+export const StationRadio = ({ stations }) => {
 	return stations.map((station) => (
 		<label key={station.value}>
 			<input
@@ -10,6 +10,4 @@ function StationRadio({ stations }) {
 			{station.name}
 		</label>
 	));
-}
-
-export default StationRadio;
+};

@@ -4,8 +4,8 @@ const LOGIN_ERRORS = {
 	400: 'Please enter an access key',
 };
 
-function getLoginError(status) {
+export const getLoginError = (status) => {
 	return LOGIN_ERRORS[status] ?? 'Server not reachable, try again';
-}
+};
 
 export default getLoginError;

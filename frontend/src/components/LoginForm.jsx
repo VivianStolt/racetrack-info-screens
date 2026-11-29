@@ -1,11 +1,11 @@
 import { useState } from 'react';
 import { useNavigate } from 'react-router';
-import getLoginError from '../config/loginErrors.js';
+import { getLoginError } from '../config/loginErrors.js';
 import { STATIONS } from '../config/stations.js';
 import { establishConnection } from '../socket';
-import StationRadio from './StationRadio.jsx';
+import { StationRadio } from './StationRadio.jsx';
 
-function LoginForm({ onLoggedInStation, thisStation }) {
+export const LoginForm = ({ onLoggedInStation, thisStation }) => {
 	const [error, setError] = useState('');
 	const navigate = useNavigate();
 	async function handleSubmit(e) {
@@ -47,6 +47,4 @@ function LoginForm({ onLoggedInStation, thisStation }) {
 			{error && <p role="alert">{error}</p>}
 		</form>
 	);
-}
-
-export default LoginForm;
+};

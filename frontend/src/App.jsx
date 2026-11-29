@@ -1,15 +1,15 @@
 import { useState } from 'react';
 import { BrowserRouter, Route, Routes } from 'react-router';
-import LoginForm from './components/LoginForm.jsx';
-import RequireLogin from './components/RequireLogin.jsx';
-import FrontDesk from './pages/FrontDesk.jsx';
-import LapLineTracker from './pages/LapLineTracker.jsx';
-import LeaderBoard from './pages/LeaderBoard.jsx';
-import NextRace from './pages/NextRace.jsx';
-import NotFound from './pages/NotFound.jsx';
-import RaceControl from './pages/RaceControl.jsx';
-import RaceCountdown from './pages/RaceCountdown.jsx';
-import RaceFlags from './pages/RaceFlags.jsx';
+import { LoginForm } from './components/LoginForm.jsx';
+import { RequireLogin } from './components/RequireLogin.jsx';
+import { FrontDesk } from './pages/FrontDesk.jsx';
+import { LapLineTracker } from './pages/LapLineTracker.jsx';
+import { LeaderBoard } from './pages/LeaderBoard.jsx';
+import { NextRace } from './pages/NextRace.jsx';
+import { NotFound } from './pages/NotFound.jsx';
+import { RaceControl } from './pages/RaceControl.jsx';
+import { RaceCountdown } from './pages/RaceCountdown.jsx';
+import { RaceFlags } from './pages/RaceFlags.jsx';
 
 function App() {
 	const [loggedInStation, setLoggedInStation] = useState(undefined);
