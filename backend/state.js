@@ -10,16 +10,50 @@ export function getState() {
 
 export function addSession(session) {
 	state.sessions.push(session);
+	console.log(state.sessions);
 }
 
-export function removeSession(idx) {
-	state.sessions.splice(idx, 1);
+export function removeSession(session) {
+	const index = state.sessions.indexOf(session);
+
+	state.sessions.splice(index, 1);
+	console.log(state.sessions);
 }
 
 export function addDriver(session, driver) {
 	session.drivers.push(driver);
+	console.log(session);
 }
 
-export function removeDriver(session, driverIdx) {
-	session.drivers.splice(driverIdx, 1);
+export function removeDriver(session, driver) {
+	const index = session.drivers.indexOf(driver);
+
+	session.drivers.splice(index, 1);
+	console.log(session);
+}
+
+export function getSessionById(id) {
+	const index = state.sessions.findIndex((session) => session.id === id);
+	if (index === -1) {
+		return undefined;
+	}
+
+	return state.sessions[index];
+}
+
+export function getDriverById(sessionId, driverId) {
+	const session = getSessionById(sessionId);
+
+	if (!session) {
+		return undefined;
+	}
+
+	const driverIndex = session.drivers.findIndex(
+		(driver) => driver.car === driverId,
+	);
+	if (driverIndex === -1) {
+		return undefined;
+	}
+
+	return session.drivers[driverIndex];
 }

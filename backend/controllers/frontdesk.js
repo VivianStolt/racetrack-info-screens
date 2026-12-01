@@ -13,24 +13,33 @@ export function addSession() {
 	stateManager.addSession(session);
 }
 
-export function removeSession(idx) {
-	if (idx < 0 || idx > stateManager.getState().sessions.length - 1) {
-		console.log(`ERR: Couldn't remove session with index ${idx}`);
-		return;
-	}
-	stateManager.removeSession(idx);
-}
-
-export function addDriver(sessionIdx, name) {
-	// TODO: validate name?
-	const session = stateManager.getState().sessions[sessionIdx];
-	if (typeof session === 'undefined') {
+export function removeSession(sessionId) {
+	const session = stateManager.getSessionById(sessionId);
+	if (!session) {
 		console.log(
-			`ERR: Couldn't add driver, session ${sessionIdx} does not exist`,
+			`ERR: Couldn't remove session: session ${sessionId} does not exist`,
 		);
 		return;
 	}
-	const driverAmount = session.drivers;
+
+	stateManager.removeSession(session);
+}
+
+export function addDriver(sessionId, name) {
+	if (name.trim().length === 0) {
+		console.log(`ERR: Couldn't add driver, name "${name}" is too short`);
+		return;
+	}
+
+	const session = stateManager.getSessionById(sessionId);
+
+	if (!session) {
+		console.log(
+			`ERR: Couldn't add driver, session with ID ${sessionId} does not exist`,
+		);
+		return;
+	}
+	const driverAmount = session.drivers.length;
 	let carID = 0;
 
 	if (driverAmount > 0) {
@@ -45,22 +54,21 @@ export function addDriver(sessionIdx, name) {
 	stateManager.addDriver(session, driver);
 }
 
-export function removeDriver(sessionIdx, driverIdx) {
-	const session = stateManager.getState().sessions[sessionIdx];
+export function removeDriver(sessionId, driverId) {
+	const session = stateManager.getSessionById(sessionId);
+	const driver = stateManager.getDriverById(sessionId, driverId);
 
-	if (typeof session === 'undefined') {
+	if (!session) {
 		console.log(
-			`ERR: Couldn't remove driver, session ${sessionIdx} does not exist`,
+			`ERR: Couldn't remove driver, session ID ${sessionId} does not exist`,
+		);
+		return;
+	} else if (!driver) {
+		console.log(
+			`ERR: Couldn't remove driver, driver ID ${driverId} does not exist in session ${sessionId}`,
 		);
 		return;
 	}
 
-	if (driverIdx < 0 || driverIdx > session.drivers.length - 1) {
-		console.log(
-			`ERR: Couldn't remove driver from session ${sessionIdx} with index ${driverIdx}`,
-		);
-		return;
-	}
-
-	stateManager.removeDriver(session, driverIdx);
+	stateManager.removeDriver(session, driver);
 }
