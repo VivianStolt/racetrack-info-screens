@@ -10,26 +10,22 @@ export function getState() {
 
 export function addSession(session) {
 	state.sessions.push(session);
-	console.log(state.sessions);
 }
 
 export function removeSession(session) {
 	const index = state.sessions.indexOf(session);
 
 	state.sessions.splice(index, 1);
-	console.log(state.sessions);
 }
 
 export function addDriver(session, driver) {
 	session.drivers.push(driver);
-	console.log(session);
 }
 
 export function removeDriver(session, driver) {
 	const index = session.drivers.indexOf(driver);
 
 	session.drivers.splice(index, 1);
-	console.log(session);
 }
 
 export function getSessionById(id) {
