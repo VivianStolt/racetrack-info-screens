@@ -39,16 +39,16 @@ export function addDriver(sessionId, name) {
 		);
 		return;
 	}
-	const driverAmount = session.drivers.length;
-	let carID = 0;
 
-	if (driverAmount > 0) {
-		carID = driverAmount;
-	}
-
-	if (driverAmount >= 8) {
+	if (session.drivers.length >= 8) {
 		return;
 	}
+
+	if (session.drivers.find((driver) => driver.name === name)) {
+		return;
+	}
+
+	const carID = getNextFreeCar(session.drivers);
 
 	const driver = new Driver(name, carID);
 	stateManager.addDriver(session, driver);
@@ -71,4 +71,25 @@ export function removeDriver(sessionId, driverId) {
 	}
 
 	stateManager.removeDriver(session, driver);
+}
+
+function getNextFreeCar(drivers) {
+	if (drivers.length === 0) {
+		return 0;
+	}
+
+	const IDs = [];
+	drivers.forEach((driver) => {
+		IDs.push(driver.car);
+	});
+
+	IDs.sort();
+
+	for (let i = 0; i < IDs.length; i++) {
+		if (i !== IDs[i]) {
+			return i;
+		}
+	}
+
+	return IDs.length;
 }
