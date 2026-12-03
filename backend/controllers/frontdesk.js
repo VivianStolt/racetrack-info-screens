@@ -16,7 +16,7 @@ export function addSession() {
 export function removeSession(sessionId) {
 	const session = stateManager.getSessionById(sessionId);
 	if (!session) {
-		console.log(
+		console.error(
 			`ERR: Couldn't remove session: session ${sessionId} does not exist`,
 		);
 		return;
@@ -26,25 +26,28 @@ export function removeSession(sessionId) {
 }
 
 export function addDriver(sessionId, name) {
-	if (name.trim().length === 0) {
-		console.log(`ERR: Couldn't add driver, name "${name}" is too short`);
-		return;
-	}
-
 	const session = stateManager.getSessionById(sessionId);
 
 	if (!session) {
-		console.log(
+		console.error(
 			`ERR: Couldn't add driver, session with ID ${sessionId} does not exist`,
 		);
 		return;
 	}
 
-	if (session.drivers.length >= 8) {
+	if (!name) {
+		console.error(`ERR: Name not provided`);
 		return;
 	}
 
-	if (session.drivers.find((driver) => driver.name === name)) {
+	if (session.drivers.length >= 8) {
+		console.error(`ERR: Session is full`);
+		return;
+	}
+
+	name = name.trim();
+	if (!validateName(name, session)) {
+		console.error(`ERR: Invalid name`);
 		return;
 	}
 
@@ -55,16 +58,21 @@ export function addDriver(sessionId, name) {
 }
 
 export function removeDriver(sessionId, driverId) {
+	if (driverId === null || driverId === undefined) {
+		console.error('ERR: Driver ID not provided');
+		return;
+	}
+
 	const session = stateManager.getSessionById(sessionId);
 	const driver = stateManager.getDriverById(sessionId, driverId);
 
 	if (!session) {
-		console.log(
+		console.error(
 			`ERR: Couldn't remove driver, session ID ${sessionId} does not exist`,
 		);
 		return;
 	} else if (!driver) {
-		console.log(
+		console.error(
 			`ERR: Couldn't remove driver, driver ID ${driverId} does not exist in session ${sessionId}`,
 		);
 		return;
@@ -92,4 +100,20 @@ function getNextFreeCar(drivers) {
 	}
 
 	return IDs.length;
+}
+
+function validateName(name, session) {
+	if (name.length === 0) {
+		return false;
+	}
+
+	if (
+		session.drivers.find(
+			(driver) => driver.name.toLowerCase() === name.toLowerCase(),
+		)
+	) {
+		return false;
+	}
+
+	return true;
 }
