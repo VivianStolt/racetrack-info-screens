@@ -12,9 +12,20 @@ function initConnections(io) {
 			receiveMessage(socket, msg);
 		});
 
-		// Example event flow, doesn't do anything yet
 		socket.on('front-desk:addSession', () => {
 			frontdesk.addSession();
+		});
+
+		socket.on('front-desk:removeSession', (idx) => {
+			frontdesk.removeSession(idx);
+		});
+
+		socket.on('front-desk:addDriver', (sessionIdx, name) => {
+			frontdesk.addDriver(sessionIdx, name);
+		});
+
+		socket.on('front-desk:removeDriver', (sessionIdx, driverIdx) => {
+			frontdesk.removeDriver(sessionIdx, driverIdx);
 		});
 
 		console.log(`[SERVER]: Client connected: ${socket.id}`);
