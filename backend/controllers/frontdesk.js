@@ -28,15 +28,15 @@ export function removeSession(sessionId) {
 export function addDriver(sessionId, name) {
 	const session = stateManager.getSessionById(sessionId);
 
+	if (!name) {
+		console.error(`ERR: Name not provided`);
+		return;
+	}
+
 	if (!session) {
 		console.error(
 			`ERR: Couldn't add driver, session with ID ${sessionId} does not exist`,
 		);
-		return;
-	}
-
-	if (!name) {
-		console.error(`ERR: Name not provided`);
 		return;
 	}
 
