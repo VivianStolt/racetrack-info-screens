@@ -16,10 +16,9 @@ export function addSession() {
 export function removeSession(sessionId) {
 	const session = stateManager.getSessionById(sessionId);
 	if (!session) {
-		console.error(
-			`ERR: Couldn't remove session: session ${sessionId} does not exist`,
+		throw new Error(
+			`Couldn't remove session: session ${sessionId} does not exist`,
 		);
-		return;
 	}
 
 	stateManager.removeSession(session);
@@ -29,26 +28,22 @@ export function addDriver(sessionId, name) {
 	const session = stateManager.getSessionById(sessionId);
 
 	if (!name) {
-		console.error(`ERR: Name not provided`);
-		return;
+		throw new Error(`Name not provided`);
 	}
 
 	if (!session) {
-		console.error(
-			`ERR: Couldn't add driver, session with ID ${sessionId} does not exist`,
+		throw new Error(
+			`Couldn't add driver, session with ID ${sessionId} does not exist`,
 		);
-		return;
 	}
 
 	if (session.drivers.length >= 8) {
-		console.error(`ERR: Session is full`);
-		return;
+		throw new Error(`Session is full`);
 	}
 
 	name = name.trim();
 	if (!validateName(name, session)) {
-		console.error(`ERR: Invalid name`);
-		return;
+		throw new Error(`Invalid name: %{name}`);
 	}
 
 	const carID = getNextFreeCar(session.drivers);
@@ -59,23 +54,20 @@ export function addDriver(sessionId, name) {
 
 export function removeDriver(sessionId, driverId) {
 	if (driverId === null || driverId === undefined) {
-		console.error('ERR: Driver ID not provided');
-		return;
+		throw new Error('Driver ID not provided');
 	}
 
 	const session = stateManager.getSessionById(sessionId);
 	const driver = stateManager.getDriverById(sessionId, driverId);
 
 	if (!session) {
-		console.error(
-			`ERR: Couldn't remove driver, session ID ${sessionId} does not exist`,
+		throw new Error(
+			`Couldn't remove driver, session ID ${sessionId} does not exist`,
 		);
-		return;
 	} else if (!driver) {
-		console.error(
-			`ERR: Couldn't remove driver, driver ID ${driverId} does not exist in session ${sessionId}`,
+		throw new Error(
+			`Couldn't remove driver, driver ID ${driverId} does not exist in session ${sessionId}`,
 		);
-		return;
 	}
 
 	stateManager.removeDriver(session, driver);
