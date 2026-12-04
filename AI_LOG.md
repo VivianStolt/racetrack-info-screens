@@ -77,3 +77,15 @@
   - state lives in FrontDesk, callback prop to SessionCard (same pattern as onLoggedInStation); store the id, not a copy of the object; use a button for keyboard access.
 
 }
+
+- **Who:** Joonatan {
+
+#### 5. Socket connections & error middleware
+
+- **Asked:** should connections be structured better, also how does error middleware work
+- **Kept:** suggested structure for connection handlers, onRequest() middleware function
+
+- **Asked:** about try catch block in socket event handler
+- **Kept:** nothing
+- **Rejected:** gave stricter syntax that is unnecessary and some random tips that were out of scope
+}

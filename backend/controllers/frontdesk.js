@@ -16,36 +16,34 @@ export function addSession() {
 export function removeSession(sessionId) {
 	const session = stateManager.getSessionById(sessionId);
 	if (!session) {
-		console.log(
-			`ERR: Couldn't remove session: session ${sessionId} does not exist`,
+		throw new Error(
+			`Couldn't remove session: session ${sessionId} does not exist`,
 		);
-		return;
 	}
 
 	stateManager.removeSession(session);
 }
 
 export function addDriver(sessionId, name) {
-	if (name.trim().length === 0) {
-		console.log(`ERR: Couldn't add driver, name "${name}" is too short`);
-		return;
-	}
-
 	const session = stateManager.getSessionById(sessionId);
 
+	if (!name) {
+		throw new Error(`Name not provided`);
+	}
+
 	if (!session) {
-		console.log(
-			`ERR: Couldn't add driver, session with ID ${sessionId} does not exist`,
+		throw new Error(
+			`Couldn't add driver, session with ID ${sessionId} does not exist`,
 		);
-		return;
 	}
 
 	if (session.drivers.length >= 8) {
-		return;
+		throw new Error(`Session is full`);
 	}
 
-	if (session.drivers.find((driver) => driver.name === name)) {
-		return;
+	name = name.trim();
+	if (!validateName(name, session)) {
+		throw new Error(`Invalid name: %{name}`);
 	}
 
 	const carID = getNextFreeCar(session.drivers);
@@ -55,19 +53,21 @@ export function addDriver(sessionId, name) {
 }
 
 export function removeDriver(sessionId, driverId) {
+	if (driverId === null || driverId === undefined) {
+		throw new Error('Driver ID not provided');
+	}
+
 	const session = stateManager.getSessionById(sessionId);
 	const driver = stateManager.getDriverById(sessionId, driverId);
 
 	if (!session) {
-		console.log(
-			`ERR: Couldn't remove driver, session ID ${sessionId} does not exist`,
+		throw new Error(
+			`Couldn't remove driver, session ID ${sessionId} does not exist`,
 		);
-		return;
 	} else if (!driver) {
-		console.log(
-			`ERR: Couldn't remove driver, driver ID ${driverId} does not exist in session ${sessionId}`,
+		throw new Error(
+			`Couldn't remove driver, driver ID ${driverId} does not exist in session ${sessionId}`,
 		);
-		return;
 	}
 
 	stateManager.removeDriver(session, driver);
@@ -92,4 +92,20 @@ function getNextFreeCar(drivers) {
 	}
 
 	return IDs.length;
+}
+
+function validateName(name, session) {
+	if (name.length === 0) {
+		return false;
+	}
+
+	if (
+		session.drivers.find(
+			(driver) => driver.name.toLowerCase() === name.toLowerCase(),
+		)
+	) {
+		return false;
+	}
+
+	return true;
 }
