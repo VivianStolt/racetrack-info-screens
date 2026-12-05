@@ -41,6 +41,9 @@ function onRequest(socket, event, handler) {
 }
 
 function registerFrontDesk(io, socket) {
+	onRequest(socket, 'state:get', () => {
+		io.to('public').emit('state:change', stateManager.getState());
+	});
 	onRequest(socket, 'front-desk:addSession', () => {
 		frontdesk.addSession();
 
