@@ -3,7 +3,7 @@ import * as stateManager from '../state.js';
 
 export function addSession() {
 	const currentState = stateManager.getState();
-	let newIndex = 0;
+	let newIndex = 1;
 
 	if (currentState.sessions.length > 0) {
 		newIndex = currentState.sessions[currentState.sessions.length - 1].id + 1;
