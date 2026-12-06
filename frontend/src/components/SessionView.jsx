@@ -1,24 +1,25 @@
 import { SessionHeader } from './SessionHeader.jsx';
+import { Text } from './Text.jsx';
 
 export const SessionView = ({ session }) => {
 	const driversList = session.drivers.map((driver) => (
-		<tr key={driver.car}>
-			<td>{driver.car}</td>
-			<td>{driver.name}</td>
-		</tr>
+		<Text key={driver.car} Tag="tr">
+			<Text Tag="td">{driver.car}</Text>
+			<Text Tag="td">{driver.name}</Text>
+		</Text>
 	));
 	return (
 		<>
 			<SessionHeader session={session} />
-			<table>
-				<thead>
-					<tr>
-						<th>CAR</th>
-						<th>DRIVER NAME</th>
-					</tr>
-				</thead>
-				<tbody>{driversList}</tbody>
-			</table>
+			<Text Tag="table">
+				<Text Tag="thead">
+					<Text Tag="tr">
+						<Text Tag="th">CAR</Text>
+						<Text Tag="th">DRIVER NAME</Text>
+					</Text>
+				</Text>
+				<Text Tag="tbody">{driversList}</Text>
+			</Text>
 		</>
 	);
 };

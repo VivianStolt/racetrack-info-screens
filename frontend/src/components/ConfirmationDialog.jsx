@@ -1,4 +1,5 @@
 import { useEffect, useRef } from 'react';
+import { Button } from './Button.jsx';
 import { Text } from './Text.jsx';
 
 export const ConfirmationDialog = ({
@@ -18,12 +19,12 @@ export const ConfirmationDialog = ({
 		<dialog ref={dialogRef} onCancel={onCancel}>
 			<Text Tag="h3">{question}</Text>
 			<Text Tag="p">{description}</Text>
-			<button type="button" onClick={onCancel}>
+			<Button type="button" onClick={onCancel}>
 				Cancel
-			</button>
-			<button type="button" onClick={onConfirm}>
+			</Button>
+			<Button type="button" onClick={onConfirm}>
 				Confirm
-			</button>
+			</Button>
 		</dialog>
 	);
 };

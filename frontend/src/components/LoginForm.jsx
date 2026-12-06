@@ -2,10 +2,13 @@ import { useState } from 'react';
 import { useNavigate } from 'react-router';
 import { getLoginError } from '../config/loginErrors.js';
 import { STATIONS } from '../config/stations.js';
+import { ArrowRightIcon } from '../icons/ArrowRightIcon.jsx';
 import { establishConnection } from '../socket';
+import { Button } from './Button.jsx';
+import { Input } from './Input.jsx';
 import { StationRadio } from './StationRadio.jsx';
 
-export const LoginForm = ({ onLoggedInStation, thisStation }) => {
+export const LoginForm = ({ onLoggedInStation, thisStation = null }) => {
 	const [error, setError] = useState('');
 	const navigate = useNavigate();
 	async function handleSubmit(e) {
@@ -39,11 +42,16 @@ export const LoginForm = ({ onLoggedInStation, thisStation }) => {
 	return (
 		<form onSubmit={handleSubmit}>
 			{!thisStation && <StationRadio stations={STATIONS} />}
-			<label>
+			<Input type="password" name="accessKey">
 				Access Key
-				<input type="password" name="accessKey"></input>
-			</label>
-			<button type="submit" aria-label="Log in"></button>
+			</Input>
+			<Button
+				arialabel="Log in"
+				size="sm"
+				variant="icon-btn"
+				type="submit"
+				icon={<ArrowRightIcon />}
+			/>
 			{error && <p role="alert">{error}</p>}
 		</form>
 	);

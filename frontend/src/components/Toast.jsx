@@ -16,6 +16,8 @@ export const Toast = ({ children, onClose }) => {
 				type="button"
 				arialabel="Close notification"
 				onClick={onClose}
+				variant="icon-btn"
+				size="sm"
 				icon={<CloseIcon />}
 			/>
 			<Text Tag="p">{children}</Text>

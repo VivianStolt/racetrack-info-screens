@@ -1,14 +1,33 @@
+/**
+ * @param {object} props
+ * @param {() => void} [props.onClick]
+ * @param {import('react').ReactNode} [props.children]
+ * @param {'primary' | 'icon-btn' | 'secondary'} [props.variant]
+ * @param {'sm' | 'md' | 'lg'} [props.size]
+ * @param {string} [props.className]
+ * @param {import('react').ReactNode} [props.icon]
+ * @param {'button' | 'submit' | 'reset'} [props.type]
+ * @param {string} [props.arialabel]
+ */
 export const Button = ({
-	onClick,
-	children,
+	onClick = void 0,
+	children = '',
 	variant = 'primary',
 	size = 'md',
 	className = '',
-	icon,
+	icon = null,
+	type = 'button',
+	arialabel,
 }) => {
 	const classes = `btn btn--${variant} btn--${size} ${className}`;
 	return (
-		<button type="button" className={classes} onClick={onClick}>
+		<button
+			type={type}
+			aria-label={arialabel}
+			className={classes}
+			onClick={onClick}
+		>
+			{icon}
 			{children}
 		</button>
 	);
