@@ -1,11 +1,11 @@
 import { useCallback, useEffect, useState } from 'react';
 import { Button } from '../components/Button.jsx';
 import { ConfirmationDialog } from '../components/ConfirmationDialog.jsx';
+import { List } from '../components/List.jsx';
 import { SessionCard } from '../components/SessionCard.jsx';
 import { SessionView } from '../components/SessionView.jsx';
 import { Text } from '../components/Text.jsx';
 import { Toast } from '../components/Toast.jsx';
-import { CloseIcon } from '../icons/CloseIcon.jsx';
 import { socket } from '../socket.js';
 
 export const FrontDesk = () => {
@@ -25,17 +25,15 @@ export const FrontDesk = () => {
 	}, []);
 
 	const [selectedSessionId, setSelectedSessionId] = useState(sessions[0]?.id);
-	const sessionItems = sessions.map((session) => (
-		<Text key={session.id} Tag="li">
-			<SessionCard session={session} onSelect={setSelectedSessionId} />
-		</Text>
-	));
 	const selectedSession = sessions.find(
 		(session) => session.id === selectedSessionId,
 	);
 	const handleAddSession = () => {
 		socket.emit('front-desk:addSession');
 	};
+	const closeToast = useCallback(() => {
+		setToastMessage(null);
+	}, []);
 	const [isOpen, setIsOpen] = useState(false);
 	const handleRemoveSession = (id) => {
 		socket.emit('front-desk:removeSession', id);
@@ -44,29 +42,16 @@ export const FrontDesk = () => {
 		setIsOpen(false);
 		setToastMessage('Session deleted');
 	};
-	const closeToast = useCallback(() => {
-		setToastMessage(null);
-	}, []);
 
 	return (
 		<>
 			{selectedSession ? (
-				<SessionView session={selectedSession} />
+				<SessionView session={selectedSession} onOpen={setIsOpen} />
 			) : (
 				<>
 					<Text Tag="h4">Choose your view</Text>
 					<Text Tag="p">Select one of the sessions below to open up here</Text>
 				</>
-			)}
-			{toastMessage && <Toast onClose={closeToast}>{toastMessage}</Toast>}
-			{selectedSessionId && (
-				<Button
-					arialabel="Delete session"
-					onClick={() => setIsOpen(true)}
-					variant="icon-btn"
-					size="sm"
-					icon={<CloseIcon />}
-				/>
 			)}
 			<ConfirmationDialog
 				isOpen={isOpen}
@@ -75,7 +60,13 @@ export const FrontDesk = () => {
 				onConfirm={() => handleRemoveSession(selectedSessionId)}
 				onCancel={() => setIsOpen(false)}
 			/>
-			<Text Tag="ul">{sessionItems}</Text>
+			{toastMessage && <Toast onClose={closeToast}>{toastMessage}</Toast>}
+			<List
+				list={sessions}
+				renderItem={(s) => (
+					<SessionCard session={s} onSelect={setSelectedSessionId} />
+				)}
+			/>
 			<Button arialabel="Add session" type="button" onClick={handleAddSession}>
 				ADD RACE SESSION
 			</Button>
