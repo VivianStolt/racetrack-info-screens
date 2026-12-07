@@ -15,6 +15,7 @@ export const SessionView = ({
 	onAddDriver,
 	onRemoveDriver,
 	onEditDriver,
+	inputError,
 }) => {
 	const [editingDriver, setEditingDriver] = useState(null);
 	const handleEditDriver = (e, driverID) => {
@@ -44,7 +45,7 @@ export const SessionView = ({
 						</>
 					) : (
 						<>
-							driver.name
+							{driver.name}
 							<Button
 								arialabel="Edit driver"
 								onClick={() => setEditingDriver(driver.car)}
@@ -88,6 +89,7 @@ export const SessionView = ({
 				</Input>
 				<Button arialabel="Add driver" type="submit" icon={<PlusIcon />} />
 			</form>
+			<span>{inputError}</span>
 			<Button
 				arialabel="Delete session"
 				onClick={() => onOpen(true)}

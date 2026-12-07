@@ -42,8 +42,11 @@ export const FrontDesk = () => {
 		setIsOpen(false);
 		setToastMessage('Session deleted');
 	};
+	const [inputError, setInputError] = useState(null);
 	const handleAddDriver = (name) => {
-		socket.emit('front-desk:addDriver', selectedSessionId, name);
+		socket.emit('front-desk:addDriver', selectedSessionId, name, (response) => {
+			setInputError(response.error);
+		});
 	};
 	const handleRemoveDriver = (driverID) => {
 		socket.emit('front-desk:removeDriver', selectedSessionId, driverID);
@@ -60,6 +63,7 @@ export const FrontDesk = () => {
 					onAddDriver={handleAddDriver}
 					onRemoveDriver={handleRemoveDriver}
 					onEditDriver={handleEditDriver}
+					inputError={inputError}
 				/>
 			) : (
 				<>

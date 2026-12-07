@@ -43,7 +43,7 @@ export function addDriver(sessionId, name) {
 
 	name = name.trim();
 	if (!validateName(name, session)) {
-		throw new Error(`Invalid name: %{name}`);
+		throw new Error(`Invalid name: ${name}`);
 	}
 
 	const carID = getNextFreeCar(session.drivers);
