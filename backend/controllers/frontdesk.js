@@ -3,7 +3,7 @@ import * as stateManager from '../state.js';
 
 export function addSession() {
 	const currentState = stateManager.getState();
-	let newIndex = 0;
+	let newIndex = 1;
 
 	if (currentState.sessions.length > 0) {
 		newIndex = currentState.sessions[currentState.sessions.length - 1].id + 1;
@@ -42,8 +42,10 @@ export function addDriver(sessionId, name) {
 	}
 
 	name = name.trim();
-	if (!validateName(name, session)) {
-		throw new Error(`Invalid name: %{name}`);
+
+	const nameErr = validateName(name, session);
+	if (nameErr) {
+		throw new Error(`Invalid name: "${name}": ${nameErr}`);
 	}
 
 	const carID = getNextFreeCar(session.drivers);
@@ -73,9 +75,37 @@ export function removeDriver(sessionId, driverId) {
 	stateManager.removeDriver(session, driver);
 }
 
+export function editDriver(sessionId, driverId, newName) {
+	if (driverId === null || driverId === undefined) {
+		throw new Error('Driver ID not provided');
+	}
+
+	const session = stateManager.getSessionById(sessionId);
+	const driver = stateManager.getDriverById(sessionId, driverId);
+
+	if (!session) {
+		throw new Error(
+			`Couldn't edit driver, session ID ${sessionId} does not exist`,
+		);
+	} else if (!driver) {
+		throw new Error(
+			`Couldn't edit driver, driver ID ${driverId} does not exist in session ${sessionId}`,
+		);
+	}
+
+	newName = newName.trim();
+
+	const nameErr = validateName(newName, session);
+	if (nameErr) {
+		throw new Error(`Invalid name: "${newName}": ${nameErr}`);
+	}
+
+	stateManager.editDriver(session, driver, newName);
+}
+
 function getNextFreeCar(drivers) {
 	if (drivers.length === 0) {
-		return 0;
+		return 1;
 	}
 
 	const IDs = [];
@@ -86,17 +116,17 @@ function getNextFreeCar(drivers) {
 	IDs.sort();
 
 	for (let i = 0; i < IDs.length; i++) {
-		if (i !== IDs[i]) {
-			return i;
+		if (i + 1 !== IDs[i]) {
+			return i + 1;
 		}
 	}
 
-	return IDs.length;
+	return IDs.length + 1;
 }
 
 function validateName(name, session) {
 	if (name.length === 0) {
-		return false;
+		return 'Name cannot be empty';
 	}
 
 	if (
@@ -104,8 +134,8 @@ function validateName(name, session) {
 			(driver) => driver.name.toLowerCase() === name.toLowerCase(),
 		)
 	) {
-		return false;
+		return 'Duplicate name';
 	}
 
-	return true;
+	return undefined;
 }
