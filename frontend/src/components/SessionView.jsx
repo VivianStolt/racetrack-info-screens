@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import { AddDriverIcon } from '../icons/AddDriverIcon.jsx';
 import { BinIcon } from '../icons/BinIcon.jsx';
 import { CloseIcon } from '../icons/CloseIcon.jsx';
@@ -15,26 +16,54 @@ export const SessionView = ({
 	onRemoveDriver,
 	onEditDriver,
 }) => {
-	const driversList = session.drivers.map((driver) => (
-		<Text key={driver.car} Tag="tr">
-			<Text Tag="td">{driver.car}</Text>
-			<Text Tag="td">{driver.name}</Text>
-			<Text Tag="td">
-				<Button
-					type="button"
-					arialabel="Edit driver"
-					onClick={() => onEditDriver}
-					icon={<PenIcon />}
-				/>
-				<Button
-					type="button"
-					arialabel="Remove driver"
-					onClick={() => onRemoveDriver(driver.car)}
-					icon={<BinIcon />}
-				/>
+	const [editingDriver, setEditingDriver] = useState(null);
+	const handleEditDriver = (e, driverID) => {
+		e.preventDefault();
+		const newName = new FormData(e.target).get('edit-driver');
+		onEditDriver(newName, driverID);
+		e.target.reset();
+		setEditingDriver(null);
+	};
+
+	const driversList = session.drivers.map((driver) => {
+		const isEditing = editingDriver === driver.car;
+		return (
+			<Text key={driver.car} Tag="tr">
+				<Text Tag="td">{driver.car}</Text>
+				<Text Tag="td">
+					{isEditing ? (
+						<>
+							<form onSubmit={(e) => handleEditDriver(e, driver.car)}>
+								<Input name="edit-driver" />
+							</form>
+							<Button
+								arialabel="Cancel edit"
+								onClick={() => setEditingDriver(null)}
+								icon={<CloseIcon />}
+							/>
+						</>
+					) : (
+						<>
+							driver.name
+							<Button
+								arialabel="Edit driver"
+								onClick={() => setEditingDriver(driver.car)}
+								icon={<PenIcon />}
+							/>
+						</>
+					)}
+				</Text>
+				<Text Tag="td">
+					<Button
+						type="button"
+						arialabel="Remove driver"
+						onClick={() => onRemoveDriver(driver.car)}
+						icon={<BinIcon />}
+					/>
+				</Text>
 			</Text>
-		</Text>
-	));
+		);
+	});
 	const handleSubmit = (event) => {
 		event.preventDefault();
 		const name = new FormData(event.target).get('driver');

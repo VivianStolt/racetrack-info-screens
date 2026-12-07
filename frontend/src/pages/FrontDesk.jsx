@@ -48,8 +48,8 @@ export const FrontDesk = () => {
 	const handleRemoveDriver = (driverID) => {
 		socket.emit('front-desk:removeDriver', selectedSessionId, driverID);
 	};
-	const handleEditDriver = (driverID) => {
-		socket.emit('front-desk:removeDriver');
+	const handleEditDriver = (driverID, newName) => {
+		socket.emit('front-desk:editDriver', selectedSessionId, driverID, newName);
 	};
 	return (
 		<>
