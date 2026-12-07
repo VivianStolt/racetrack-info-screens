@@ -3,7 +3,7 @@ import * as stateManager from '../state.js';
 
 export function addSession() {
 	const currentState = stateManager.getState();
-	let newIndex = 0;
+	let newIndex = 1;
 
 	if (currentState.sessions.length > 0) {
 		newIndex = currentState.sessions[currentState.sessions.length - 1].id + 1;
@@ -42,8 +42,10 @@ export function addDriver(sessionId, name) {
 	}
 
 	name = name.trim();
-	if (!validateName(name, session)) {
-		throw new Error(`Invalid name: ${name}`);
+
+	const nameErr = validateName(name, session);
+	if (nameErr) {
+		throw new Error(`Invalid name: "${name}": ${nameErr}`);
 	}
 
 	const carID = getNextFreeCar(session.drivers);
@@ -92,8 +94,10 @@ export function editDriver(sessionId, driverId, newName) {
 	}
 
 	newName = newName.trim();
-	if (!validateName(newName, session)) {
-		throw new Error(`Invalid name: ${newName}`);
+
+	const nameErr = validateName(newName, session);
+	if (nameErr) {
+		throw new Error(`Invalid name: "${newName}": ${nameErr}`);
 	}
 
 	stateManager.editDriver(session, driver, newName);
@@ -101,7 +105,7 @@ export function editDriver(sessionId, driverId, newName) {
 
 function getNextFreeCar(drivers) {
 	if (drivers.length === 0) {
-		return 0;
+		return 1;
 	}
 
 	const IDs = [];
@@ -112,17 +116,17 @@ function getNextFreeCar(drivers) {
 	IDs.sort();
 
 	for (let i = 0; i < IDs.length; i++) {
-		if (i !== IDs[i]) {
-			return i;
+		if (i + 1 !== IDs[i]) {
+			return i + 1;
 		}
 	}
 
-	return IDs.length;
+	return IDs.length + 1;
 }
 
 function validateName(name, session) {
 	if (name.length === 0) {
-		return false;
+		return 'Name cannot be empty';
 	}
 
 	if (
@@ -130,8 +134,8 @@ function validateName(name, session) {
 			(driver) => driver.name.toLowerCase() === name.toLowerCase(),
 		)
 	) {
-		return false;
+		return 'Duplicate name';
 	}
 
-	return true;
+	return undefined;
 }

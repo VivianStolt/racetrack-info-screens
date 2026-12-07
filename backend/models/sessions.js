@@ -1,7 +1,7 @@
 export class Session {
 	constructor(id) {
 		this.id = id;
-		this.name = `Session ${id + 1}`;
+		this.name = `Session ${id}`;
 		this.drivers = [];
 	}
 }
