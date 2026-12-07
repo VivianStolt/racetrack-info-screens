@@ -43,7 +43,7 @@ export function addDriver(sessionId, name) {
 
 	name = name.trim();
 	if (!validateName(name, session)) {
-		throw new Error(`Invalid name: %{name}`);
+		throw new Error(`Invalid name: ${name}`);
 	}
 
 	const carID = getNextFreeCar(session.drivers);
@@ -71,6 +71,32 @@ export function removeDriver(sessionId, driverId) {
 	}
 
 	stateManager.removeDriver(session, driver);
+}
+
+export function editDriver(sessionId, driverId, newName) {
+	if (driverId === null || driverId === undefined) {
+		throw new Error('Driver ID not provided');
+	}
+
+	const session = stateManager.getSessionById(sessionId);
+	const driver = stateManager.getDriverById(sessionId, driverId);
+
+	if (!session) {
+		throw new Error(
+			`Couldn't edit driver, session ID ${sessionId} does not exist`,
+		);
+	} else if (!driver) {
+		throw new Error(
+			`Couldn't edit driver, driver ID ${driverId} does not exist in session ${sessionId}`,
+		);
+	}
+
+	newName = newName.trim();
+	if (!validateName(newName, session)) {
+		throw new Error(`Invalid name: ${newName}`);
+	}
+
+	stateManager.editDriver(session, driver, newName);
 }
 
 function getNextFreeCar(drivers) {

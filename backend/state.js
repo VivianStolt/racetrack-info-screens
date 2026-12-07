@@ -28,6 +28,12 @@ export function removeDriver(session, driver) {
 	session.drivers.splice(index, 1);
 }
 
+export function editDriver(session, driver, newName) {
+	const index = session.drivers.indexOf(driver);
+
+	session.drivers[index].name = newName;
+}
+
 export function getSessionById(id) {
 	const index = state.sessions.findIndex((session) => session.id === id);
 	if (index === -1) {
