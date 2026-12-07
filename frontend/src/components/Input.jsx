@@ -6,9 +6,10 @@ import { Text } from './Text.jsx';
  * @param {string} [props.className]
  * @param {string} props.name
  * @param {boolean} [props.hideLabel]
- * @param {'text' | 'password' | 'email' | 'tel' | 'url' | 'search' | 'radio'} props.type
+ * @param {'text' | 'password' | 'email' | 'tel' | 'url' | 'search' | 'radio'} [props.type]
  * @param {string} [props.value]
  * @param {boolean} [props.checked]
+ * @param {import('react').ReactNode} [props.icon]
  */
 export const Input = ({
 	children,
@@ -17,11 +18,13 @@ export const Input = ({
 	className = '',
 	value,
 	checked = false,
+	icon = null,
 }) => {
 	const classes = `${className}`;
 	return (
 		<Text Tag="label" className={classes}>
 			<input type={type} name={name} value={value} defaultChecked={checked} />
+			{icon}
 			{children}
 		</Text>
 	);

@@ -42,11 +42,25 @@ export const FrontDesk = () => {
 		setIsOpen(false);
 		setToastMessage('Session deleted');
 	};
-
+	const handleAddDriver = (name) => {
+		socket.emit('front-desk:addDriver', selectedSessionId, name);
+	};
+	const handleRemoveDriver = (driverID) => {
+		socket.emit('front-desk:removeDriver', selectedSessionId, driverID);
+	};
+	const handleEditDriver = (driverID) => {
+		socket.emit('front-desk:removeDriver');
+	};
 	return (
 		<>
 			{selectedSession ? (
-				<SessionView session={selectedSession} onOpen={setIsOpen} />
+				<SessionView
+					session={selectedSession}
+					onOpen={setIsOpen}
+					onAddDriver={handleAddDriver}
+					onRemoveDriver={handleRemoveDriver}
+					onEditDriver={handleEditDriver}
+				/>
 			) : (
 				<>
 					<Text Tag="h4">Choose your view</Text>
