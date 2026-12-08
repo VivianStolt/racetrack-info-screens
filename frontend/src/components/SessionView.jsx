@@ -9,6 +9,7 @@ import { Input } from './Input.jsx';
 import { SessionHeader } from './SessionHeader.jsx';
 import { Text } from './Text.jsx';
 import './SessionView.css';
+import { ArrowRightIcon } from '../icons/ArrowRightIcon.jsx';
 
 export const SessionView = ({
 	session,
@@ -45,15 +46,24 @@ export const SessionView = ({
 								icon={<CloseIcon />}
 								variant="ghost"
 							/>
-							<form onSubmit={(e) => handleEditDriver(e, driver.car)}>
+							<form
+								className="add-driver"
+								onSubmit={(e) => handleEditDriver(e, driver.car)}
+							>
 								<Input
 									name="edit-driver"
-									className="edit-driver"
+									className="driver__edit"
 									placeholder={driver.name}
 									hideLabel
 								>
 									New name for car {driver.car}
 								</Input>
+								<Button
+									arialabel="Edit driver name"
+									type="submit"
+									variant="ghost"
+									icon={<ArrowRightIcon />}
+								/>
 							</form>
 						</>
 					) : (
@@ -64,7 +74,9 @@ export const SessionView = ({
 								icon={<PenIcon />}
 								variant="ghost"
 							/>
-							{driver.name}
+							<Text Tag="p" className="driver">
+								{driver.name}
+							</Text>
 						</>
 					)}
 				</Text>

@@ -147,7 +147,20 @@
 	font-weight: 700;
 }
 
-.edit-driver input {
+.driver {
+	box-sizing: border-box;
+	width: 100%;
+	max-width: 20rem;
+	padding: var(--space-4) var(--space-16);
+	border: 2px solid var(--transparent);
+	border-radius: var(--radius-pill);
+	background: var(--transparent);
+	color: var(--text);
+	font: inherit;
+	font-size: var(--f-size-16);
+}
+
+.driver__edit input {
 	box-sizing: border-box;
 	width: 100%;
 	max-width: 20rem;
@@ -160,7 +173,7 @@
 	font-size: var(--f-size-16);
 }
 
-.edit-driver input:focus-visible {
+.driver__edit input:focus-visible {
 	border-color: var(--green);
 	outline: 0;
 }
