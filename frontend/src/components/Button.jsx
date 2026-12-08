@@ -1,8 +1,9 @@
+import './Button.css';
 /**
  * @param {object} props
  * @param {() => void} [props.onClick]
  * @param {import('react').ReactNode} [props.children]
- * @param {'primary' | 'icon-btn' | 'secondary'} [props.variant]
+ * @param {'primary' | 'ghost' | 'secondary'} [props.variant]
  * @param {'sm' | 'md' | 'lg'} [props.size]
  * @param {string} [props.className]
  * @param {import('react').ReactNode} [props.icon]

@@ -76,6 +76,9 @@
 - Kept:
   - state lives in FrontDesk, callback prop to SessionCard (same pattern as onLoggedInStation); store the id, not a copy of the object; use a button for keyboard access.
 
+- **Asked:** Asked help with css writing
+- **Kept:** FrontDesk.css, SessionView.css, SessionHeader.css, Tile.css. Button.css and index.css were my own and then felt I am not learning much new things anymore.
+
 }
 
 - **Who:** Joonatan {
