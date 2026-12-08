@@ -8,6 +8,7 @@ import { Button } from './Button.jsx';
 import { Input } from './Input.jsx';
 import { SessionHeader } from './SessionHeader.jsx';
 import { Text } from './Text.jsx';
+import './SessionView.css';
 
 export const SessionView = ({
 	session,
@@ -30,37 +31,53 @@ export const SessionView = ({
 		const isEditing = editingDriver === driver.car;
 		return (
 			<Text key={driver.car} Tag="tr">
-				<Text Tag="td">{driver.car}</Text>
-				<Text Tag="td">
+				<Text Tag="td" className="driver-table__car">
+					<Text Tag="span" className="car-number">
+						{driver.car}
+					</Text>
+				</Text>
+				<Text Tag="td" className="driver-table__name">
 					{isEditing ? (
 						<>
-							<form onSubmit={(e) => handleEditDriver(e, driver.car)}>
-								<Input name="edit-driver" />
-							</form>
 							<Button
 								arialabel="Cancel edit"
 								onClick={() => setEditingDriver(null)}
 								icon={<CloseIcon />}
+								variant="ghost"
 							/>
+							<form onSubmit={(e) => handleEditDriver(e, driver.car)}>
+								<Input
+									name="edit-driver"
+									className="edit-driver"
+									placeholder={driver.name}
+									hideLabel
+								>
+									New name for car {driver.car}
+								</Input>
+							</form>
 						</>
 					) : (
 						<>
-							{driver.name}
 							<Button
 								arialabel="Edit driver"
 								onClick={() => setEditingDriver(driver.car)}
 								icon={<PenIcon />}
+								variant="ghost"
 							/>
+							{driver.name}
 						</>
 					)}
 				</Text>
-				<Text Tag="td">
-					<Button
-						type="button"
-						arialabel="Remove driver"
-						onClick={() => onRemoveDriver(driver.car)}
-						icon={<BinIcon />}
-					/>
+				<Text Tag="td" className="driver-table__actions">
+					<Text Tag="div" className="driver-table__buttons">
+						<Button
+							type="button"
+							arialabel="Remove driver"
+							onClick={() => onRemoveDriver(driver.car)}
+							icon={<BinIcon />}
+							variant="ghost"
+						/>
+					</Text>
 				</Text>
 			</Text>
 		);
@@ -72,31 +89,56 @@ export const SessionView = ({
 		event.target.reset();
 	};
 	return (
-		<>
-			<SessionHeader session={session} />
-			<Text Tag="table">
+		<Text Tag="section" className="session-view" role="tabpanel">
+			<Text Tag="div" className="session-view__header">
+				<SessionHeader session={session} />
+				<Text Tag="div" className="session-view__add-driver">
+					<form className="add-driver" onSubmit={handleSubmit}>
+						<Input
+							name="driver"
+							className="add-driver__field"
+							placeholder="Add driver"
+							hideLabel
+							icon={<AddDriverIcon />}
+						>
+							Add driver
+						</Input>
+						<Button
+							arialabel="Add driver"
+							type="submit"
+							variant="ghost"
+							icon={<PlusIcon />}
+						/>
+					</form>
+					{inputError && (
+						<Text Tag="span" className="error-message" role="alert">
+							{inputError}
+						</Text>
+					)}
+				</Text>
+				<Button
+					arialabel="Delete session"
+					onClick={() => onOpen(true)}
+					variant="ghost"
+					icon={<CloseIcon />}
+				/>
+			</Text>
+			<Text Tag="table" className="driver-table">
 				<Text Tag="thead">
 					<Text Tag="tr">
-						<Text Tag="th">CAR</Text>
-						<Text Tag="th">DRIVER NAME</Text>
+						<Text Tag="th" className="driver-table__car">
+							Car
+						</Text>
+						<Text Tag="th">Driver name</Text>
+						<Text Tag="th" className="driver-table__actions">
+							<Text Tag="span" className="visually-hidden">
+								Actions
+							</Text>
+						</Text>
 					</Text>
 				</Text>
 				<Text Tag="tbody">{driversList}</Text>
 			</Text>
-			<form onSubmit={handleSubmit}>
-				<Input name="driver" icon={<AddDriverIcon />}>
-					Add driver
-				</Input>
-				<Button arialabel="Add driver" type="submit" icon={<PlusIcon />} />
-			</form>
-			<span>{inputError}</span>
-			<Button
-				arialabel="Delete session"
-				onClick={() => onOpen(true)}
-				variant="icon-btn"
-				size="sm"
-				icon={<CloseIcon />}
-			/>
-		</>
+		</Text>
 	);
 };

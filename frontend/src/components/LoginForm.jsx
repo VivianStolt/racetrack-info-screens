@@ -48,7 +48,7 @@ export const LoginForm = ({ onLoggedInStation, thisStation = null }) => {
 			<Button
 				arialabel="Log in"
 				size="sm"
-				variant="icon-btn"
+				variant="ghost"
 				type="submit"
 				icon={<ArrowRightIcon />}
 			/>

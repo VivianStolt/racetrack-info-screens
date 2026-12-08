@@ -1,10 +1,15 @@
-import { Button } from './Button.jsx';
 import { SessionHeader } from './SessionHeader.jsx';
+import { Tile } from './Tile.jsx';
 
-export const SessionCard = ({ session, onSelect }) => {
+export const SessionCard = ({ session, selected = false, onSelect }) => {
 	return (
-		<Button type="button" onClick={() => onSelect(session.id)}>
-			<SessionHeader session={session} />
-		</Button>
+		<Tile
+			role="tab"
+			size="sm"
+			selected={selected}
+			onClick={() => onSelect(session.id)}
+		>
+			<SessionHeader session={session} size="sm" />
+		</Tile>
 	);
 };

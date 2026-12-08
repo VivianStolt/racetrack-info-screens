@@ -1,6 +1,8 @@
-export const ArrowRightIcon = () => {
+export const ArrowRightIcon = ({ className = '' }) => {
+	const classes = `icon ${className}`;
 	return (
 		<svg
+			className={classes}
 			aria-hidden="true"
 			viewBox="0 0 24 18"
 			xmlns="http://www.w3.org/2000/svg"

@@ -1,6 +1,8 @@
-export const PenIcon = () => {
+export const PenIcon = ({ className = '' }) => {
+	const classes = `icon ${className}`;
 	return (
 		<svg
+			className={classes}
 			aria-hidden="true"
 			viewBox="0 0 21 21"
 			xmlns="http://www.w3.org/2000/svg"

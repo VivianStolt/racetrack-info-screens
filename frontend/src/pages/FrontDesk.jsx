@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useState } from 'react';
+import logo from '../assets/logo.png';
 import { Button } from '../components/Button.jsx';
 import { ConfirmationDialog } from '../components/ConfirmationDialog.jsx';
 import { List } from '../components/List.jsx';
@@ -6,7 +7,9 @@ import { SessionCard } from '../components/SessionCard.jsx';
 import { SessionView } from '../components/SessionView.jsx';
 import { Text } from '../components/Text.jsx';
 import { Toast } from '../components/Toast.jsx';
+import { PlusIcon } from '../icons/PlusIcon.jsx';
 import { socket } from '../socket.js';
+import './FrontDesk.css';
 
 export const FrontDesk = () => {
 	const [sessions, setSessions] = useState([]);
@@ -55,7 +58,24 @@ export const FrontDesk = () => {
 		socket.emit('front-desk:editDriver', selectedSessionId, driverID, newName);
 	};
 	return (
-		<>
+		<main className="front-desk">
+			<header className="front-desk__top">
+				<img
+					className="front-desk__logo"
+					src={logo}
+					alt="Beachside Racetrack"
+					width="192"
+					height="79"
+				/>
+				<Button
+					arialabel="Add session"
+					type="button"
+					onClick={handleAddSession}
+					icon={<PlusIcon />}
+				>
+					ADD SESSION
+				</Button>
+			</header>
 			{selectedSession ? (
 				<SessionView
 					session={selectedSession}
@@ -66,10 +86,10 @@ export const FrontDesk = () => {
 					inputError={inputError}
 				/>
 			) : (
-				<>
+				<Text Tag="section" className="front-desk__empty">
 					<Text Tag="h4">Choose your view</Text>
 					<Text Tag="p">Select one of the sessions below to open up here</Text>
-				</>
+				</Text>
 			)}
 			<ConfirmationDialog
 				isOpen={isOpen}
@@ -80,14 +100,17 @@ export const FrontDesk = () => {
 			/>
 			{toastMessage && <Toast onClose={closeToast}>{toastMessage}</Toast>}
 			<List
+				className="session-tabs"
+				role="tablist"
 				list={sessions}
 				renderItem={(s) => (
-					<SessionCard session={s} onSelect={setSelectedSessionId} />
+					<SessionCard
+						session={s}
+						selected={s.id === selectedSessionId}
+						onSelect={setSelectedSessionId}
+					/>
 				)}
 			/>
-			<Button arialabel="Add session" type="button" onClick={handleAddSession}>
-				ADD RACE SESSION
-			</Button>
-		</>
+		</main>
 	);
 };

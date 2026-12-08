@@ -6,6 +6,7 @@ import { Text } from './Text.jsx';
  * @param {string} [props.className]
  * @param {string} props.name
  * @param {boolean} [props.hideLabel]
+ * @param {string} [props.placeholder]
  * @param {'text' | 'password' | 'email' | 'tel' | 'url' | 'search' | 'radio'} [props.type]
  * @param {string} [props.value]
  * @param {boolean} [props.checked]
@@ -16,6 +17,8 @@ export const Input = ({
 	type = 'text',
 	name,
 	className = '',
+	hideLabel = false,
+	placeholder,
 	value,
 	checked = false,
 	icon = null,
@@ -23,9 +26,17 @@ export const Input = ({
 	const classes = `${className}`;
 	return (
 		<Text Tag="label" className={classes}>
-			<input type={type} name={name} value={value} defaultChecked={checked} />
+			<input
+				type={type}
+				name={name}
+				value={value}
+				defaultChecked={checked}
+				placeholder={placeholder}
+			/>
 			{icon}
-			{children}
+			<Text Tag="span" className={hideLabel ? 'visually-hidden' : ''}>
+				{children}
+			</Text>
 		</Text>
 	);
 };
