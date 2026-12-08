@@ -47,12 +47,12 @@ export const SessionView = ({
 								variant="ghost"
 							/>
 							<form
-								className="add-driver"
+								className="input-group input-group--sm"
 								onSubmit={(e) => handleEditDriver(e, driver.car)}
 							>
 								<Input
 									name="edit-driver"
-									className="driver__edit"
+									variant="bare"
 									placeholder={driver.name}
 									hideLabel
 								>
@@ -105,10 +105,10 @@ export const SessionView = ({
 			<Text Tag="div" className="session-view__header">
 				<SessionHeader session={session} />
 				<Text Tag="div" className="session-view__add-driver">
-					<form className="add-driver" onSubmit={handleSubmit}>
+					<form className="input-group" onSubmit={handleSubmit}>
 						<Input
 							name="driver"
-							className="add-driver__field"
+							variant="bare"
 							placeholder="Add driver"
 							hideLabel
 							icon={<AddDriverIcon />}

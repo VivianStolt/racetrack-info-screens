@@ -1,9 +1,11 @@
 import { Text } from './Text.jsx';
+import './Input.css';
 
 /**
  * @param {object} props
  * @param {import('react').ReactNode} [props.children]
  * @param {string} [props.className]
+ * @param {'plain' | 'pill' | 'bare'} [props.variant]
  * @param {string} props.name
  * @param {boolean} [props.hideLabel]
  * @param {string} [props.placeholder]
@@ -17,13 +19,14 @@ export const Input = ({
 	type = 'text',
 	name,
 	className = '',
+	variant = 'plain',
 	hideLabel = false,
 	placeholder,
 	value,
 	checked = false,
 	icon = null,
 }) => {
-	const classes = `${className}`;
+	const classes = `input input--${variant} ${className}`;
 	return (
 		<Text Tag="label" className={classes}>
 			<input
