@@ -54,6 +54,12 @@ export const FrontDesk = () => {
 	const handleEditDriver = (driverID, newName) => {
 		socket.emit('front-desk:editDriver', selectedSessionId, driverID, newName);
 	};
+	const handleStatus = (sessionID) => {
+		if (sessions[0].id === sessionID) {
+			return 'Next';
+		}
+		return '';
+	};
 	return (
 		<>
 			{selectedSession ? (
@@ -82,7 +88,11 @@ export const FrontDesk = () => {
 			<List
 				list={sessions}
 				renderItem={(s) => (
-					<SessionCard session={s} onSelect={setSelectedSessionId} />
+					<SessionCard
+						session={s}
+						onSelect={setSelectedSessionId}
+						status={handleStatus}
+					/>
 				)}
 			/>
 			<Button arialabel="Add session" type="button" onClick={handleAddSession}>

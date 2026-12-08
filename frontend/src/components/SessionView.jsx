@@ -21,7 +21,7 @@ export const SessionView = ({
 	const handleEditDriver = (e, driverID) => {
 		e.preventDefault();
 		const newName = new FormData(e.target).get('edit-driver');
-		onEditDriver(newName, driverID);
+		onEditDriver(driverID, newName);
 		e.target.reset();
 		setEditingDriver(null);
 	};
