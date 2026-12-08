@@ -56,14 +56,20 @@ function registerFrontDesk(io, socket) {
 		io.to('public').emit('state:change', stateManager.getState());
 	});
 
-	onRequest(socket, 'front-desk:addDriver', (sessionIdx, name) => {
-		frontdesk.addDriver(sessionIdx, name);
+	onRequest(socket, 'front-desk:addDriver', (sessionId, name) => {
+		frontdesk.addDriver(sessionId, name);
 
 		io.to('public').emit('state:change', stateManager.getState());
 	});
 
-	onRequest(socket, 'front-desk:removeDriver', (sessionIdx, driverIdx) => {
-		frontdesk.removeDriver(sessionIdx, driverIdx);
+	onRequest(socket, 'front-desk:removeDriver', (sessionId, driverId) => {
+		frontdesk.removeDriver(sessionId, driverId);
+
+		io.to('public').emit('state:change', stateManager.getState());
+	});
+
+	onRequest(socket, 'front-desk:editDriver', (sessionId, driverId, newName) => {
+		frontdesk.editDriver(sessionId, driverId, newName);
 
 		io.to('public').emit('state:change', stateManager.getState());
 	});
