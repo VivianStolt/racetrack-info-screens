@@ -72,6 +72,13 @@
   - In the end we created SPA-fallback (Single Page App) which catches all the paths which "do not exist", and then React's js handles it like /front-desk, /race-control etc...
   - "workspaces": ["frontend"], one root lockfile, build script with -w frontend, prestart runs build before npm start.
 
+- Asked: teach how to create a component in React and how a card click selects a session.
+- Kept:
+  - state lives in FrontDesk, callback prop to SessionCard (same pattern as onLoggedInStation); store the id, not a copy of the object; use a button for keyboard access.
+
+- **Asked:** Asked help with css writing
+- **Kept:** FrontDesk.css, SessionView.css, SessionHeader.css, Tile.css. Button.css and index.css were my own and then felt I am not learning much new things anymore.
+
 }
 
 - **Who:** Joonatan {

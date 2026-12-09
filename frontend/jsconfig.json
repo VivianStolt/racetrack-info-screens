@@ -1,0 +1,12 @@
+{
+	"compilerOptions": {
+		"module": "ESNext",
+		"moduleResolution": "bundler",
+		"jsx": "react-jsx",
+		"checkJs": true,
+		"strict": false,
+		"noUncheckedSideEffectImports": false,
+		"types": ["vite/client"]
+	},
+	"include": ["src"]
+}

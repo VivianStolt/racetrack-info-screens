@@ -1,0 +1,127 @@
+.login {
+	--login-inline: var(--space-64);
+
+	display: flex;
+	flex: 1;
+	flex-direction: column;
+	background: var(--white);
+	width: 100%;
+}
+
+.login__hero {
+	position: relative;
+	isolation: isolate;
+	display: flex;
+	gap: var(--login-inline);
+	padding: var(--login-inline);
+	overflow: clip;
+	background: var(--lime-10);
+	justify-content: end;
+	height: min(45vh, 200px);
+	align-items: center;
+}
+
+.login__image-container {
+	position: relative;
+	width: 50%;
+	height: 100%;
+}
+
+.login__hero::before {
+	content: "";
+	position: absolute;
+	inset: 0;
+	z-index: -1;
+	background:
+		linear-gradient(to left, black, #ccc),
+		radial-gradient(closest-side, black 40%, white) 1rem 1rem / 2rem 2rem,
+		radial-gradient(closest-side, black 40%, white) 0 0 / 2rem 2rem;
+	background-blend-mode: screen, multiply, normal;
+	filter: contrast(20);
+	mix-blend-mode: multiply;
+	opacity: 0.04;
+}
+
+.login__mascot {
+	display: block;
+	width: min(40vw, 430px);
+	height: auto;
+	margin-bottom: -2rem;
+	position: absolute;
+	left: -35px;
+	z-index: -1;
+	bottom: -80px;
+	top: auto;
+}
+
+.login__text {
+	display: flex;
+	flex-direction: column;
+	gap: var(--stack-gap, var(--space-16));
+	--stack-gap: var(--space-8);
+	width: 75%;
+}
+
+.login__panel {
+	--stack-gap: var(--space-32);
+
+	position: relative;
+	flex: 1;
+	padding: var(--space-64) var(--login-inline);
+	border: 2px solid var(--green-20);
+	border-bottom: 0;
+	border-radius: var(--radius-24) var(--radius-24) 0 0;
+	background: var(--card-bg);
+}
+
+.login__switch {
+	display: flex;
+	align-items: center;
+	gap: var(--space-16);
+}
+
+.login .tile {
+	overflow: hidden;
+}
+.login .tile .text--heading {
+	white-space: nowrap;
+	text-overflow: ellipsis;
+	overflow: hidden;
+}
+
+.login .tile .icon {
+	margin-bottom: auto;
+	color: var(--green);
+}
+
+@media (max-width: 900px) {
+	.login__hero {
+		padding: var(--space-24);
+		justify-content: center;
+		min-height: 140px;
+		flex-direction: row-reverse;
+		.stack {
+			width: 85%;
+		}
+	}
+
+	.login__mascot {
+		width: min(70vw, 220px);
+		position: absolute;
+		right: -50px;
+		z-index: -1;
+		top: auto;
+		left: auto;
+		bottom: -1.5rem;
+	}
+	.login__image-container {
+		width: 0;
+	}
+	.login__text {
+		width: 100%;
+	}
+
+	.login__panel {
+		padding-top: var(--space-32);
+	}
+}

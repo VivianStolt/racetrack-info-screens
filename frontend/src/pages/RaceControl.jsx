@@ -1,5 +1,3 @@
-function RaceControl() {
+export const RaceControl = () => {
 	return <h1>RaceControl</h1>;
-}
-
-export default RaceControl;
+};

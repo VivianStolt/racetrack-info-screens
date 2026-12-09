@@ -11,7 +11,7 @@
 	"scripts": {
 		"test": "echo \"Error: no test specified\" && exit 1",
 		"start": "node --env-file-if-exists=.env server.js",
-		"dev": "NODE_ENV=development node --env-file-if-exists=.env server.js",
+		"dev": "cross-env NODE_ENV=development node --env-file-if-exists=.env server.js",
 		"build": "npm run build -w frontend",
 		"prestart": "npm run build"
 	},
@@ -32,6 +32,10 @@
 	"homepage": "https://github.com/VivianStolt/racetrack-info-screens#readme",
 	"devDependencies": {
 		"@biomejs/biome": "2.6.8",
+		"cross-env": "^10.1.0",
 		"lefthook": "^2.2.2"
+	},
+	"overrides": {
+		"ws": "^8.23.0"
 	}
 }

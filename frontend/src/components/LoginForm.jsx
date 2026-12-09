@@ -1,11 +1,15 @@
 import { useState } from 'react';
 import { useNavigate } from 'react-router';
-import getLoginError from '../config/loginErrors.js';
+import { getLoginError } from '../config/loginErrors.js';
 import { STATIONS } from '../config/stations.js';
+import { ArrowRightIcon } from '../icons/ArrowRightIcon.jsx';
 import { establishConnection } from '../socket';
-import StationRadio from './StationRadio.jsx';
+import { Button } from './Button.jsx';
+import { Input } from './Input.jsx';
+import { StationRadio } from './StationRadio.jsx';
+import { Status } from './Status.jsx';
 
-function LoginForm({ onLoggedInStation, thisStation }) {
+export const LoginForm = ({ onLoggedInStation, thisStation = null }) => {
 	const [error, setError] = useState('');
 	const navigate = useNavigate();
 	async function handleSubmit(e) {
@@ -37,16 +41,28 @@ function LoginForm({ onLoggedInStation, thisStation }) {
 	}
 
 	return (
-		<form onSubmit={handleSubmit}>
+		<form className="stack" onSubmit={handleSubmit}>
 			{!thisStation && <StationRadio stations={STATIONS} />}
-			<label>
-				Access Key
-				<input type="password" name="accessKey"></input>
-			</label>
-			<button type="submit" aria-label="Log in"></button>
-			{error && <p role="alert">{error}</p>}
+			<div className="stack stack--sm">
+				<div className="input-group">
+					<Input
+						type="password"
+						name="accessKey"
+						variant="bare"
+						placeholder="Access Key"
+						hideLabel
+					>
+						Access Key
+					</Input>
+					<Button
+						arialabel="Log in"
+						variant="ghost"
+						type="submit"
+						icon={<ArrowRightIcon />}
+					/>
+				</div>
+				<Status variant="danger" role="alert" status={error} />
+			</div>
 		</form>
 	);
-}
-
-export default LoginForm;
+};

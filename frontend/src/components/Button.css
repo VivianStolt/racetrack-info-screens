@@ -1,0 +1,108 @@
+.btn {
+	--btn-bg: var(--accent);
+	--btn-bg-hover: var(--lime-40);
+	--btn-text: var(--text-h);
+	--btn-text-hover: var(--green-80);
+	--btn-border: var(--green);
+	--btn-padding: var(--space-12) var(--space-20);
+	--btn-gap: var(--space-16);
+	--btn-font-size: var(--f-size-20);
+
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: var(--btn-gap);
+	width: fit-content;
+	border-radius: var(--radius-pill);
+	font-family: inherit;
+	font-weight: 700;
+	line-height: 1.1;
+	text-transform: uppercase;
+	white-space: nowrap;
+	cursor: pointer;
+	transition:
+		background 0.3s ease,
+		color 0.3s ease;
+
+	background: var(--btn-bg);
+	color: var(--btn-text);
+	border: 2px solid var(--btn-border);
+	padding: var(--btn-padding);
+	font-size: var(--btn-font-size);
+}
+
+.btn:hover {
+	background: var(--btn-bg-hover);
+	color: var(--btn-text-hover);
+}
+
+.btn:focus-visible {
+	outline: 3px solid var(--green);
+	outline-offset: 2px;
+}
+
+.btn:disabled {
+	cursor: not-allowed;
+	opacity: 0.5;
+}
+
+.btn--fill {
+	width: 100%;
+}
+
+.btn--sm {
+	--btn-padding: var(--space-8) var(--space-16);
+	--btn-gap: var(--space-8);
+	--btn-font-size: var(--f-size-16);
+}
+
+.btn--lg {
+	--btn-padding: var(--space-20) var(--space-32);
+	--btn-font-size: var(--f-size-24);
+}
+
+.btn--secondary {
+	--btn-bg: var(--card-bg);
+	--btn-bg-hover: var(--lime-10);
+	--btn-text: var(--green);
+	--btn-text-hover: var(--green);
+}
+
+.btn--ghost {
+	--btn-bg: var(--transparent);
+	--btn-bg-hover: var(--lime-40);
+	--btn-text: var(--green);
+	--btn-text-hover: var(--green);
+	--btn-border: var(--transparent);
+	--btn-padding: var(--space-4);
+}
+
+.btn--switch {
+	--btn-bg: var(--transparent);
+	--btn-bg-hover: var(--white-40);
+	--btn-text: var(--green);
+	--btn-text-hover: var(--green);
+	--btn-border: var(--transparent);
+	--btn-padding: var(--space-8) var(--space-12);
+	--btn-font-size: var(--f-size-16);
+
+	text-transform: none;
+}
+
+.btn--switch[aria-pressed="true"] {
+	--btn-bg: var(--card-bg);
+	--btn-bg-hover: var(--card-bg);
+	--btn-border: var(--green-60);
+}
+
+.btn-group {
+	display: inline-flex;
+	align-items: center;
+	gap: var(--space-4);
+	width: fit-content;
+	margin: 0;
+	padding: var(--space-4);
+	border: 2px solid var(--green-20);
+	border-radius: var(--radius-pill);
+	background: var(--lime-40);
+}

@@ -1,0 +1,104 @@
+.tile {
+	--tile-bg: var(--card-bg);
+	--tile-bg-hover: var(--black-5);
+	--tile-bg-selected: var(--tile-bg);
+	--tile-border: var(--border);
+	--tile-border-selected: var(--accent);
+	--tile-text: var(--text);
+	--tile-padding: var(--space-16);
+	--tile-radius: var(--radius-16);
+	--tile-gap: var(--space-8);
+
+	position: relative;
+	display: flex;
+	flex-direction: column;
+	justify-content: center;
+	gap: var(--tile-gap);
+	box-sizing: border-box;
+	width: 100%;
+	margin: 0;
+	padding: var(--tile-padding);
+	border: 2px solid var(--tile-border);
+	border-radius: var(--tile-radius);
+	background: var(--tile-bg);
+	color: var(--tile-text);
+	font: inherit;
+	text-decoration: none;
+	cursor: pointer;
+	transition:
+		background 0.3s ease,
+		border-color 0.3s ease;
+}
+
+.tile:hover:not(:disabled) {
+	background: var(--tile-bg-hover);
+	scale: 0.999;
+}
+
+.tile:focus-visible,
+.tile:has(> input:focus-visible) {
+	outline: 3px solid var(--green);
+	outline-offset: 2px;
+}
+
+.tile > input[type="radio"] {
+	position: absolute;
+	opacity: 0;
+	pointer-events: none;
+}
+
+.tile:disabled {
+	cursor: not-allowed;
+	opacity: 0.5;
+}
+
+.tile--align-start {
+	align-items: flex-start;
+	text-align: start;
+}
+
+.tile--align-center {
+	align-items: center;
+	text-align: center;
+}
+
+.tile--justify-between {
+	justify-content: space-between;
+}
+
+.tile--flex-row {
+	flex-direction: row;
+}
+
+.tile--sm {
+	--tile-padding: var(--space-8);
+	--tile-radius: var(--radius-14);
+}
+
+.tile--lg {
+	--tile-padding: var(--space-32);
+	--tile-radius: var(--radius-20);
+	--tile-gap: var(--space-64);
+}
+
+.tile--outline {
+	--tile-border: var(--border);
+	--tile-border-selected: var(--green);
+}
+
+.tile--selected,
+.tile:has(> input:checked) {
+	--tile-border: var(--tile-border-selected);
+	--tile-bg: var(--tile-bg-selected);
+}
+
+.tile-grid {
+	display: grid;
+	gap: var(--space-24);
+	grid-template-columns: repeat(auto-fit, minmax(20rem, 1fr));
+}
+
+.tile-min {
+	min-width: min-content;
+	max-width: min-content;
+}

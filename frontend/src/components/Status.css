@@ -1,0 +1,39 @@
+.status {
+	--status-bg: var(--lime-40);
+	--status-text: var(--green);
+
+	display: inline-flex;
+	align-items: center;
+	width: fit-content;
+	padding: 2px var(--space-8);
+	border-radius: var(--radius-pill);
+	background: var(--status-bg);
+	color: var(--status-text);
+	font-size: var(--f-size-12);
+	font-weight: 600;
+	line-height: 1.25;
+	white-space: nowrap;
+}
+
+.status:empty {
+	display: none;
+}
+
+.status--safe {
+	--status-bg: var(--status-safe-bg);
+	--status-text: var(--status-safe-text);
+}
+
+.status--hazard {
+	--status-bg: var(--status-hazard-bg);
+	--status-text: var(--status-hazard-text);
+}
+
+.status--danger {
+	--status-bg: var(--status-danger-bg);
+	--status-text: var(--status-danger-text);
+}
+
+.hide {
+	opacity: 0;
+}

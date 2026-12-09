@@ -1,0 +1,106 @@
+/* 
+ *   .input--plain  no styles (login form, radios)
+ *   .input--pill   the input itself is a pill with its own border
+ *   .input--bare   borderless input, meant to sit inside .input-group (and input-group is supposed to be added for <form>)
+ */
+.input {
+	--input-bg: var(--lime-10);
+	--input-border: var(--green-20);
+	--input-border-focus: var(--green);
+	--input-text: var(--text);
+	--input-placeholder: var(--green-60);
+	--input-padding: var(--space-4) var(--space-16);
+	--input-radius: var(--radius-pill);
+	--input-font-size: var(--f-size-16);
+	--input-gap: var(--space-8);
+}
+
+.input .icon {
+	order: -1;
+	height: 1.5em;
+	width: 1.5em;
+}
+
+.input--pill,
+.input--bare {
+	display: flex;
+	align-items: center;
+	gap: var(--input-gap);
+	min-width: 0;
+}
+
+.input--pill > input,
+.input--bare > input {
+	box-sizing: border-box;
+	min-width: 0;
+	color: var(--input-text);
+	font: inherit;
+	font-size: var(--input-font-size);
+	outline: 0;
+}
+
+.input--pill > input::placeholder,
+.input--bare > input::placeholder {
+	color: var(--input-placeholder);
+}
+
+.input--pill > input {
+	width: 100%;
+	padding: var(--input-padding);
+	border: 2px solid var(--input-border);
+	border-radius: var(--input-radius);
+	background: var(--input-bg);
+	transition: border-color 0.3s ease;
+}
+
+.input--pill > input:focus-visible {
+	border-color: var(--input-border-focus);
+}
+
+.input--bare {
+	--input-text: currentColor;
+
+	flex: 1;
+}
+
+.input--bare > input {
+	flex: 1;
+	padding: 0;
+	border: 0;
+	background: transparent;
+}
+
+.input-group {
+	--input-group-bg: var(--lime-40);
+	--input-group-border: var(--green-20);
+	--input-group-border-focus: var(--green);
+	--input-group-text: var(--green);
+	--input-group-height: 51px;
+	--input-group-padding: 0 var(--space-16) 0 var(--space-24);
+	--input-group-gap: var(--space-8);
+	--input-group-font-size: var(--f-size-20);
+
+	display: flex;
+	align-items: center;
+	gap: var(--input-group-gap);
+	box-sizing: border-box;
+	max-width: 30rem;
+	height: var(--input-group-height);
+	padding: var(--input-group-padding);
+	border: 2px solid var(--input-group-border);
+	border-radius: var(--radius-pill);
+	background: var(--input-group-bg);
+	color: var(--input-group-text);
+	font-size: var(--input-group-font-size);
+	transition: border-color 0.3s ease;
+}
+
+.input-group:focus-within {
+	border-color: var(--input-group-border-focus);
+}
+
+.input-group--sm {
+	--input-group-height: 38px;
+	--input-group-padding: 0 var(--space-8) 0 var(--space-16);
+	--input-group-font-size: var(--f-size-16);
+}

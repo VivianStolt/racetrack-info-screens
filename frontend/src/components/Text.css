@@ -1,0 +1,64 @@
+.text {
+	--text-size: var(--f-size-16);
+	--text-weight: 400;
+	--text-line: 1.45;
+	--text-transform: none;
+
+	margin: 0;
+	font-size: var(--text-size);
+	font-weight: var(--text-weight);
+	line-height: var(--text-line);
+	text-transform: var(--text-transform);
+}
+
+.text--display {
+	--text-size: clamp(2.5rem, 4vw, var(--f-size-64));
+	--text-weight: 700;
+	--text-line: 1;
+	--text-transform: uppercase;
+}
+
+.text--heading {
+	--text-size: clamp(var(--f-size-24), 2.5vw, var(--f-size-24));
+	--text-weight: 700;
+	--text-line: 1.1;
+	--text-transform: uppercase;
+}
+
+.text--title {
+	--text-size: var(--f-size-24);
+	--text-weight: 700;
+	--text-line: 1.2;
+	--text-transform: uppercase;
+}
+
+.text--subtitle {
+	--text-size: var(--f-size-20);
+	--text-weight: 700;
+	--text-line: 1.1;
+	--text-transform: uppercase;
+}
+
+.text--label {
+	--text-size: var(--f-size-14);
+	--text-weight: 700;
+	--text-line: 1.2;
+	--text-transform: uppercase;
+}
+
+.text--lead {
+	--text-size: clamp(var(--f-size-18), 1.8vw, var(--f-size-24));
+}
+
+.text--caption {
+	--text-size: var(--f-size-12);
+	--text-line: 1.25;
+}
+
+.text--muted {
+	color: var(--black-80);
+}
+
+.text--bold {
+	font-weight: 700;
+}

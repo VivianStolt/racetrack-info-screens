@@ -1,24 +1,29 @@
 import { useState } from 'react';
 import { BrowserRouter, Route, Routes } from 'react-router';
-import LoginForm from './components/LoginForm.jsx';
-import RequireLogin from './components/RequireLogin.jsx';
-import FrontDesk from './pages/FrontDesk.jsx';
-import LapLineTracker from './pages/LapLineTracker.jsx';
-import LeaderBoard from './pages/LeaderBoard.jsx';
-import NextRace from './pages/NextRace.jsx';
-import NotFound from './pages/NotFound.jsx';
-import RaceControl from './pages/RaceControl.jsx';
-import RaceCountdown from './pages/RaceCountdown.jsx';
-import RaceFlags from './pages/RaceFlags.jsx';
+import { RequireLogin } from './components/RequireLogin.jsx';
+import { FrontDesk } from './pages/FrontDesk.jsx';
+import { LapLineTracker } from './pages/LapLineTracker.jsx';
+import { LeaderBoard } from './pages/LeaderBoard.jsx';
+import { Login } from './pages/Login.jsx';
+import { NextRace } from './pages/NextRace.jsx';
+import { NotFound } from './pages/NotFound.jsx';
+import { RaceControl } from './pages/RaceControl.jsx';
+import { RaceCountdown } from './pages/RaceCountdown.jsx';
+import { RaceFlags } from './pages/RaceFlags.jsx';
+import { socket } from './socket.js';
 
 function App() {
-	const [loggedInStation, setLoggedInStation] = useState(undefined);
+	const [loggedInStation, setLoggedInStation] = useState(null);
+	const handleLogOut = () => {
+		socket.disconnect();
+		setLoggedInStation(null);
+	};
 	return (
 		<BrowserRouter>
 			<Routes>
 				<Route
 					path="/"
-					element={<LoginForm onLoggedInStation={setLoggedInStation} />}
+					element={<Login onLoggedInStation={setLoggedInStation} />}
 				/>
 				<Route
 					path="/race-control"
@@ -40,7 +45,7 @@ function App() {
 							thisStation={'/front-desk'}
 							onLoggedInStation={setLoggedInStation}
 						>
-							<FrontDesk />
+							<FrontDesk onLogOut={handleLogOut} />
 						</RequireLogin>
 					}
 				/>
