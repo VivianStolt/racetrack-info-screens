@@ -1,6 +1,8 @@
-export const LapLineCrocodile = () => {
+export const LapLineCrocodile = ({ className = '' }) => {
+	const classes = `${className}`;
 	return (
 		<svg
+			className={classes}
 			aria-hidden="true"
 			viewBox="0 0 166 105"
 			xmlns="http://www.w3.org/2000/svg"
@@ -179,8 +181,8 @@ export const LapLineCrocodile = () => {
 					y2="106.217"
 					gradientUnits="userSpaceOnUse"
 				>
-					<stop stop-color="#FFECAD" />
-					<stop offset="1" stop-color="#B49900" />
+					<stop stopColor="#FFECAD" />
+					<stop offset="1" stopColor="#B49900" />
 				</linearGradient>
 				<radialGradient
 					id="paint1_radial_477_299"
@@ -190,8 +192,8 @@ export const LapLineCrocodile = () => {
 					gradientTransform="matrix(16.6937 121.563 -121.474 133.437 80.5548 30.6823)"
 					gradientUnits="userSpaceOnUse"
 				>
-					<stop stop-color="#CCFF8D" />
-					<stop offset="1" stop-color="#0B8200" />
+					<stop stopColor="#CCFF8D" />
+					<stop offset="1" stopColor="#0B8200" />
 				</radialGradient>
 				<linearGradient
 					id="paint2_linear_477_299"
@@ -201,8 +203,8 @@ export const LapLineCrocodile = () => {
 					y2="54.8519"
 					gradientUnits="userSpaceOnUse"
 				>
-					<stop stop-color="#31B975" />
-					<stop offset="1" stop-color="#004020" />
+					<stop stopColor="#31B975" />
+					<stop offset="1" stopColor="#004020" />
 				</linearGradient>
 				<radialGradient
 					id="paint3_radial_477_299"
@@ -212,8 +214,8 @@ export const LapLineCrocodile = () => {
 					gradientTransform="matrix(0.319977 20.9585 -22.9479 20.2244 95.9422 27.4741)"
 					gradientUnits="userSpaceOnUse"
 				>
-					<stop stop-color="#CCFF8D" />
-					<stop offset="1" stop-color="#0B8200" />
+					<stop stopColor="#CCFF8D" />
+					<stop offset="1" stopColor="#0B8200" />
 				</radialGradient>
 				<radialGradient
 					id="paint4_radial_477_299"
@@ -223,8 +225,8 @@ export const LapLineCrocodile = () => {
 					gradientTransform="matrix(-1.27037 23.1596 -27.1108 20.4752 86.5033 45.5524)"
 					gradientUnits="userSpaceOnUse"
 				>
-					<stop stop-color="#CCFF8D" />
-					<stop offset="1" stop-color="#0B8200" />
+					<stop stopColor="#CCFF8D" />
+					<stop offset="1" stopColor="#0B8200" />
 				</radialGradient>
 				<radialGradient
 					id="paint5_radial_477_299"
@@ -234,8 +236,8 @@ export const LapLineCrocodile = () => {
 					gradientTransform="matrix(1.88783 23.8325 -28.2301 23.9353 106.182 46.9924)"
 					gradientUnits="userSpaceOnUse"
 				>
-					<stop stop-color="#CCFF8D" />
-					<stop offset="1" stop-color="#0B8200" />
+					<stop stopColor="#CCFF8D" />
+					<stop offset="1" stopColor="#0B8200" />
 				</radialGradient>
 				<radialGradient
 					id="paint6_radial_477_299"
@@ -245,8 +247,8 @@ export const LapLineCrocodile = () => {
 					gradientTransform="matrix(-2.49307 34.1658 -42.2837 28.892 98.6616 38.5138)"
 					gradientUnits="userSpaceOnUse"
 				>
-					<stop stop-color="#CCFF8D" />
-					<stop offset="1" stop-color="#0B8200" />
+					<stop stopColor="#CCFF8D" />
+					<stop offset="1" stopColor="#0B8200" />
 				</radialGradient>
 				<linearGradient
 					id="paint7_linear_477_299"
@@ -256,8 +258,8 @@ export const LapLineCrocodile = () => {
 					y2="67.2009"
 					gradientUnits="userSpaceOnUse"
 				>
-					<stop stop-color="#31B975" />
-					<stop offset="1" stop-color="#004020" />
+					<stop stopColor="#31B975" />
+					<stop offset="1" stopColor="#004020" />
 				</linearGradient>
 				<radialGradient
 					id="paint8_radial_477_299"
@@ -267,8 +269,8 @@ export const LapLineCrocodile = () => {
 					gradientTransform="matrix(28.158 22.2384 51.3661 -10.1555 101.062 48.7536)"
 					gradientUnits="userSpaceOnUse"
 				>
-					<stop stop-color="#CCFF8D" />
-					<stop offset="1" stop-color="#0B8200" />
+					<stop stopColor="#CCFF8D" />
+					<stop offset="1" stopColor="#0B8200" />
 				</radialGradient>
 				<radialGradient
 					id="paint9_radial_477_299"
@@ -278,8 +280,8 @@ export const LapLineCrocodile = () => {
 					gradientTransform="matrix(26.3981 28.6379 56.9969 -2.45683 106.341 34.8339)"
 					gradientUnits="userSpaceOnUse"
 				>
-					<stop stop-color="#CCFF8D" />
-					<stop offset="1" stop-color="#0B8200" />
+					<stop stopColor="#CCFF8D" />
+					<stop offset="1" stopColor="#0B8200" />
 				</radialGradient>
 				<radialGradient
 					id="paint10_radial_477_299"
@@ -289,8 +291,8 @@ export const LapLineCrocodile = () => {
 					gradientTransform="matrix(23.1983 22.7184 49.5285 -8.58581 132.58 42.9939)"
 					gradientUnits="userSpaceOnUse"
 				>
-					<stop stop-color="#CCFF8D" />
-					<stop offset="1" stop-color="#0B8200" />
+					<stop stopColor="#CCFF8D" />
+					<stop offset="1" stopColor="#0B8200" />
 				</radialGradient>
 				<radialGradient
 					id="paint11_radial_477_299"
@@ -300,8 +302,8 @@ export const LapLineCrocodile = () => {
 					gradientTransform="matrix(44.1568 46.7166 95.7526 -8.15598 104.101 23.6349)"
 					gradientUnits="userSpaceOnUse"
 				>
-					<stop stop-color="#CCFF8D" />
-					<stop offset="1" stop-color="#0B8200" />
+					<stop stopColor="#CCFF8D" />
+					<stop offset="1" stopColor="#0B8200" />
 				</radialGradient>
 				<linearGradient
 					id="paint12_linear_477_299"
@@ -311,8 +313,8 @@ export const LapLineCrocodile = () => {
 					y2="48.2191"
 					gradientUnits="userSpaceOnUse"
 				>
-					<stop stop-color="#31B975" />
-					<stop offset="1" stop-color="#004020" />
+					<stop stopColor="#31B975" />
+					<stop offset="1" stopColor="#004020" />
 				</linearGradient>
 			</defs>
 		</svg>

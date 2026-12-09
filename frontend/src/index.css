@@ -49,8 +49,6 @@
 	--error-msg-text: var(--red);
 
 	--font-sans: "Open Sans", system-ui, sans-serif;
-
-	/* 16px so that 1rem = 16px and the --f-size-* tokens match their names */
 	font: 16px / 145% var(--font-sans);
 	letter-spacing: 0.18px;
 	color: var(--text);
@@ -59,10 +57,6 @@
 	text-rendering: optimizeLegibility;
 	-webkit-font-smoothing: antialiased;
 	-moz-osx-font-smoothing: grayscale;
-	/* --font-size-display-big: clamp(32px, 5vw, 72px);
-	--font-size-display-medium: clamp(28px, 5vw, 64px);
-	--font-size-display-small: clamp(24px, 5vw, 32px);
-	*/
 	--f-size-12: 0.75rem;
 	--f-size-10: 0.625rem;
 	--f-size-14: 0.875rem;
@@ -82,6 +76,7 @@
 	--space-24: calc(var(--spacing) * 6); /* 24px */
 	--space-28: calc(var(--spacing) * 7); /* 28px */
 	--space-32: calc(var(--spacing) * 8); /* 32px */
+	--space-64: calc(var(--spacing) * 16); /* 64px */
 
 	--radius-4: var(--spacing); /* 4px */
 	--radius-8: calc(var(--spacing) * 2); /* 8px */
@@ -171,7 +166,27 @@ label {
 	flex-shrink: 0;
 }
 
-/* Hidden on screen but still read by screen readers */
+.icon--lg {
+	font-size: 2.5rem;
+}
+
+.stack {
+	display: flex;
+	flex-direction: column;
+	gap: var(--stack-gap, var(--space-24));
+}
+
+.stack--sm {
+	--stack-gap: var(--space-8);
+}
+
+.card {
+	box-sizing: border-box;
+	padding: var(--space-24);
+	border-radius: var(--radius-24);
+	background: var(--card-bg);
+}
+
 .visually-hidden {
 	position: absolute;
 	width: 1px;

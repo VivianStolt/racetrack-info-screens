@@ -7,6 +7,7 @@ import { establishConnection } from '../socket';
 import { Button } from './Button.jsx';
 import { Input } from './Input.jsx';
 import { StationRadio } from './StationRadio.jsx';
+import { Status } from './Status.jsx';
 
 export const LoginForm = ({ onLoggedInStation, thisStation = null }) => {
 	const [error, setError] = useState('');
@@ -40,19 +41,26 @@ export const LoginForm = ({ onLoggedInStation, thisStation = null }) => {
 	}
 
 	return (
-		<form onSubmit={handleSubmit}>
+		<form className="stack" onSubmit={handleSubmit}>
 			{!thisStation && <StationRadio stations={STATIONS} />}
-			<Input type="password" name="accessKey">
-				Access Key
-			</Input>
-			<Button
-				arialabel="Log in"
-				size="sm"
-				variant="ghost"
-				type="submit"
-				icon={<ArrowRightIcon />}
-			/>
-			{error && <p role="alert">{error}</p>}
+			<div className="input-group">
+				<Input
+					type="password"
+					name="accessKey"
+					variant="bare"
+					placeholder="Access Key"
+					hideLabel
+				>
+					Access Key
+				</Input>
+				<Button
+					arialabel="Log in"
+					variant="ghost"
+					type="submit"
+					icon={<ArrowRightIcon />}
+				/>
+			</div>
+			<Status variant="danger" role="alert" status={error} />
 		</form>
 	);
 };
