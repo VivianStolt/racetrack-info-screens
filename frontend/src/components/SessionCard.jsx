@@ -12,6 +12,7 @@ export const SessionCard = ({
 		<Tile
 			role="tab"
 			size="sm"
+			className="tile--justify-between tile--flex-row"
 			selected={selected}
 			onClick={() => onSelect(session.id)}
 		>

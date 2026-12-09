@@ -7,6 +7,7 @@
 	--black: rgba(26, 26, 26, 1);
 	--black-80: rgba(26, 26, 26, 0.8);
 	--black-20: rgba(26, 26, 26, 0.2);
+	--black-5: rgba(26, 26, 26, 0.05);
 	--lime: rgba(197, 235, 87, 1);
 	--lime-60: rgba(197, 235, 87, 0.6);
 	--lime-40: rgba(197, 235, 87, 0.4);
@@ -113,6 +114,8 @@ body {
 	display: flex;
 	flex-direction: column;
 	box-sizing: border-box;
+	justify-content: center;
+	align-items: center;
 }
 
 h2,
@@ -173,7 +176,7 @@ label {
 .stack {
 	display: flex;
 	flex-direction: column;
-	gap: var(--stack-gap, var(--space-24));
+	gap: var(--stack-gap, var(--space-16));
 }
 
 .stack--sm {

@@ -123,7 +123,7 @@ export const SessionView = ({
 							icon={<PlusIcon />}
 						/>
 					</form>
-					<Status variant="danger" role="alert" status={inputError} />
+					<Status variant="danger" role="alert" hide status={inputError} />
 				</Text>
 				<Button
 					arialabel="Delete session"
@@ -132,24 +132,26 @@ export const SessionView = ({
 					icon={<CloseIcon />}
 				/>
 			</Text>
-			<Text Tag="table" className="driver-table">
-				<Text Tag="thead">
-					<Text Tag="tr">
-						<Text Tag="th" variant="label" className="driver-table__car">
-							Car
-						</Text>
-						<Text Tag="th" variant="label">
-							Driver name
-						</Text>
-						<Text Tag="th" className="driver-table__actions">
-							<Text Tag="span" className="visually-hidden">
-								Actions
+			<div className="driver-table__scroll">
+				<Text Tag="table" className="driver-table">
+					<Text Tag="thead">
+						<Text Tag="tr">
+							<Text Tag="th" variant="label" className="driver-table__car">
+								Car
+							</Text>
+							<Text Tag="th" variant="label">
+								Driver name
+							</Text>
+							<Text Tag="th" className="driver-table__actions">
+								<Text Tag="span" className="visually-hidden">
+									Actions
+								</Text>
 							</Text>
 						</Text>
 					</Text>
+					<Text Tag="tbody">{driversList}</Text>
 				</Text>
-				<Text Tag="tbody">{driversList}</Text>
-			</Text>
+			</div>
 		</Text>
 	);
 };

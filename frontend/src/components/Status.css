@@ -33,3 +33,7 @@
 	--status-bg: var(--status-danger-bg);
 	--status-text: var(--status-danger-text);
 }
+
+.hide {
+	opacity: 0;
+}

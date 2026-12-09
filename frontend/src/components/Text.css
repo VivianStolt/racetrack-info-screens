@@ -19,7 +19,7 @@
 }
 
 .text--heading {
-	--text-size: clamp(var(--f-size-24), 2.5vw, var(--f-size-32));
+	--text-size: clamp(var(--f-size-24), 2.5vw, var(--f-size-24));
 	--text-weight: 700;
 	--text-line: 1.1;
 	--text-transform: uppercase;

@@ -6,17 +6,20 @@ import './Status.css';
  * @param {'default' | 'safe' | 'hazard' | 'danger'} [props.variant]
  * @param {string} [props.className]
  * @param {string} [props.role]
+ * @param {boolean} [props.hide]
  */
 export const Status = ({
 	status,
 	variant = 'default',
 	className = '',
+	hide = false,
 	role,
 }) => {
-	const classes = `status status--${variant} ${className}`;
+	const hidden = hide ? 'hide' : '';
+	const classes = `status status--${variant} ${className} ${status ? '' : hidden}`;
 	return (
 		<span className={classes} role={role}>
-			{status}
+			{status ? status : hidden}
 		</span>
 	);
 };

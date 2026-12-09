@@ -1,6 +1,6 @@
 .tile {
 	--tile-bg: var(--card-bg);
-	--tile-bg-hover: var(--grey);
+	--tile-bg-hover: var(--black-5);
 	--tile-bg-selected: var(--tile-bg);
 	--tile-border: var(--border);
 	--tile-border-selected: var(--accent);
@@ -32,6 +32,7 @@
 
 .tile:hover:not(:disabled) {
 	background: var(--tile-bg-hover);
+	scale: 0.999;
 }
 
 .tile:focus-visible,
@@ -61,6 +62,14 @@
 	text-align: center;
 }
 
+.tile--justify-between {
+	justify-content: space-between;
+}
+
+.tile--flex-row {
+	flex-direction: row;
+}
+
 .tile--sm {
 	--tile-padding: var(--space-8);
 	--tile-radius: var(--radius-14);
@@ -69,14 +78,12 @@
 .tile--lg {
 	--tile-padding: var(--space-32);
 	--tile-radius: var(--radius-20);
-	--tile-gap: var(--space-16);
+	--tile-gap: var(--space-64);
 }
 
 .tile--outline {
-	--tile-border: var(--green-60);
+	--tile-border: var(--border);
 	--tile-border-selected: var(--green);
-	--tile-bg-selected: var(--accent-bg);
-	--tile-bg-hover: var(--accent-bg);
 }
 
 .tile--selected,
@@ -87,6 +94,11 @@
 
 .tile-grid {
 	display: grid;
-	grid-template-columns: repeat(auto-fit, minmax(min(14rem, 100%), 1fr));
 	gap: var(--space-24);
+	grid-template-columns: repeat(auto-fit, minmax(20rem, 1fr));
+}
+
+.tile-min {
+	min-width: min-content;
+	max-width: min-content;
 }

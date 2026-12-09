@@ -1,19 +1,34 @@
 .front-desk {
-	display: flex;
-	flex: 1;
-	flex-direction: column;
+	width: 100%;
+	height: 100vh;
+	display: grid;
 	gap: var(--space-32);
 	box-sizing: border-box;
 	min-width: 0;
 	padding: var(--space-32);
 	background: var(--bg);
+	grid-template-columns: 1fr 24rem;
+	grid-template-rows: auto minmax(0, 1fr);
+	grid-template-areas:
+		"top  top"
+		"view sessions";
 }
 
 .front-desk__top {
+	grid-area: top;
 	display: flex;
 	align-items: center;
 	justify-content: space-between;
 	gap: var(--space-16);
+}
+
+.front-desk__empty,
+.front-desk > .session-view {
+	grid-area: view;
+}
+
+.front-desk__sessions {
+	grid-area: sessions;
 }
 
 .front-desk__logo {
@@ -22,37 +37,29 @@
 	height: auto;
 }
 
-.front-desk__empty {
-	flex: 1;
-}
-
 .session-tabs {
 	display: flex;
-	align-items: flex-end;
+	flex-direction: column;
 	gap: 10px;
-	margin: auto 0 0;
-	padding: var(--space-4);
-	overflow-x: auto;
+	margin: 0;
+	padding: 0;
 	list-style: none;
-}
-
-.session-tabs > li {
-	flex: 0 0 auto;
-	width: 23.4rem;
-	min-width: 140px;
+	overflow-y: scroll;
+	min-height: 0;
 }
 
 @media (max-width: 900px) {
 	.front-desk {
 		gap: var(--space-16);
 		padding: var(--space-16);
+		grid-template-columns: 1fr;
+		grid-template-areas:
+			"top"
+			"view"
+			"sessions";
 	}
 
 	.front-desk__logo {
 		width: 128px;
-	}
-
-	.session-tabs > li {
-		width: 70%;
 	}
 }

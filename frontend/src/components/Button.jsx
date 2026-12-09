@@ -5,8 +5,9 @@ import './Button.css';
  * @param {import('react').ReactNode} [props.children]
  * @param {'primary' | 'secondary' | 'ghost' | 'switch'} [props.variant]
  * @param {'sm' | 'md' | 'lg'} [props.size]
- * @param {boolean} [props.selected] for toggles like the switch (sets aria-pressed)
+ * @param {boolean} [props.selected]
  * @param {boolean} [props.disabled]
+ * @param {boolean} [props.fill]
  * @param {string} [props.className]
  * @param {import('react').ReactNode} [props.icon]
  * @param {'button' | 'submit' | 'reset'} [props.type]
@@ -19,12 +20,20 @@ export const Button = ({
 	size = 'md',
 	selected,
 	disabled = false,
+	fill = false,
 	className = '',
 	icon = null,
 	type = 'button',
 	arialabel,
 }) => {
-	const classes = `btn btn--${variant} btn--${size} ${className}`;
+	const classes = [
+		variant && `btn btn--${variant}`,
+		size && `btn--${size}`,
+		fill && `btn--fill`,
+		className,
+	]
+		.filter(Boolean)
+		.join(' ');
 	return (
 		<button
 			type={type}

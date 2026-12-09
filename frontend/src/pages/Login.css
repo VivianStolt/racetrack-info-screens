@@ -5,6 +5,7 @@
 	flex: 1;
 	flex-direction: column;
 	background: var(--white);
+	width: 100%;
 }
 
 .login__hero {
@@ -24,13 +25,13 @@
 	inset: 0;
 	z-index: -1;
 	background:
-		linear-gradient(to left, black, white 65%),
-		radial-gradient(closest-side, black, white) 0.75rem 0.75rem / 1.5rem 1.5rem,
-		radial-gradient(closest-side, black, white) 0 0 / 1.5rem 1.5rem;
+		linear-gradient(to left, black, #ccc),
+		radial-gradient(closest-side, black 40%, white) 1rem 1rem / 2rem 2rem,
+		radial-gradient(closest-side, black 40%, white) 0 0 / 2rem 2rem;
 	background-blend-mode: screen, multiply, normal;
 	filter: contrast(20);
 	mix-blend-mode: multiply;
-	opacity: 0.12;
+	opacity: 0.04;
 }
 
 .login__mascot {
@@ -60,8 +61,12 @@
 }
 
 .login .tile {
-	min-height: 8.5rem;
-	justify-content: flex-end;
+	overflow: hidden;
+}
+.login .tile .text--heading {
+	white-space: nowrap;
+	text-overflow: ellipsis;
+	overflow: hidden;
 }
 
 .login .tile .icon {

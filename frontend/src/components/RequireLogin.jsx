@@ -1,4 +1,5 @@
 import { LoginForm } from './LoginForm.jsx';
+import { Text } from './Text.jsx';
 
 export const RequireLogin = ({
 	loggedInStation,
@@ -10,9 +11,14 @@ export const RequireLogin = ({
 	return loggedIn ? (
 		children
 	) : (
-		<LoginForm
-			onLoggedInStation={onLoggedInStation}
-			thisStation={thisStation}
-		/>
+		<div className="dialog">
+			<Text Tag="p" muted bold>
+				{thisStation.slice(1)}
+			</Text>
+			<LoginForm
+				onLoggedInStation={onLoggedInStation}
+				thisStation={thisStation}
+			/>
+		</div>
 	);
 };
