@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useState } from 'react';
+import { useNavigate } from 'react-router';
 import logo from '../assets/logo.png';
 import { Button } from '../components/Button.jsx';
 import { ConfirmationDialog } from '../components/ConfirmationDialog.jsx';
@@ -11,7 +12,13 @@ import { PlusIcon } from '../icons/PlusIcon.jsx';
 import { socket } from '../socket.js';
 import './FrontDesk.css';
 
-export const FrontDesk = () => {
+export const FrontDesk = ({ onLogOut }) => {
+	const navigate = useNavigate();
+
+	const handleLogOut = () => {
+		onLogOut();
+		navigate('/');
+	};
 	const [sessions, setSessions] = useState([]);
 	const [toastMessage, setToastMessage] = useState(null);
 	useEffect(() => {
@@ -73,13 +80,8 @@ export const FrontDesk = () => {
 					width="192"
 					height="79"
 				/>
-				<Button
-					arialabel="Add session"
-					type="button"
-					onClick={handleAddSession}
-					icon={<PlusIcon />}
-				>
-					ADD SESSION
+				<Button arialabel="Log out" onClick={handleLogOut}>
+					Log out
 				</Button>
 			</header>
 			{selectedSession ? (
@@ -101,6 +103,38 @@ export const FrontDesk = () => {
 					</Text>
 				</Text>
 			)}
+			<aside className="front-desk__sessions card stack">
+				<div className="stack stack--sm">
+					<Text Tag="h2" variant="subtitle">
+						Sessions
+					</Text>
+					<Text Tag="p" variant="body" muted>
+						Add a session, then select it to open it
+					</Text>
+				</div>
+				<List
+					className="session-tabs"
+					role="tablist"
+					list={sessions}
+					renderItem={(s) => (
+						<SessionCard
+							session={s}
+							status={handleStatus}
+							selected={s.id === selectedSessionId}
+							onSelect={setSelectedSessionId}
+						/>
+					)}
+				/>
+				<Button
+					arialabel="Add session"
+					type="button"
+					fill
+					onClick={handleAddSession}
+					icon={<PlusIcon />}
+				>
+					ADD SESSION
+				</Button>
+			</aside>
 			<ConfirmationDialog
 				isOpen={isOpen}
 				question="Are you sure?"
@@ -109,19 +143,6 @@ export const FrontDesk = () => {
 				onCancel={() => setIsOpen(false)}
 			/>
 			{toastMessage && <Toast onClose={closeToast}>{toastMessage}</Toast>}
-			<List
-				className="session-tabs"
-				role="tablist"
-				list={sessions}
-				renderItem={(s) => (
-					<SessionCard
-						session={s}
-						status={handleStatus}
-						selected={s.id === selectedSessionId}
-						onSelect={setSelectedSessionId}
-					/>
-				)}
-			/>
 		</main>
 	);
 };

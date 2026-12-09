@@ -10,9 +10,14 @@ import { NotFound } from './pages/NotFound.jsx';
 import { RaceControl } from './pages/RaceControl.jsx';
 import { RaceCountdown } from './pages/RaceCountdown.jsx';
 import { RaceFlags } from './pages/RaceFlags.jsx';
+import { socket } from './socket.js';
 
 function App() {
-	const [loggedInStation, setLoggedInStation] = useState(undefined);
+	const [loggedInStation, setLoggedInStation] = useState(null);
+	const handleLogOut = () => {
+		socket.disconnect();
+		setLoggedInStation(null);
+	};
 	return (
 		<BrowserRouter>
 			<Routes>
@@ -40,7 +45,7 @@ function App() {
 							thisStation={'/front-desk'}
 							onLoggedInStation={setLoggedInStation}
 						>
-							<FrontDesk />
+							<FrontDesk onLogOut={handleLogOut} />
 						</RequireLogin>
 					}
 				/>
