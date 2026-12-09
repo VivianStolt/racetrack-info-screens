@@ -14,9 +14,10 @@
 	display: flex;
 	align-items: center;
 	gap: var(--login-inline);
-	padding: 0 var(--login-inline);
+	padding: var(--login-inline);
 	overflow: clip;
 	background: var(--lime-10);
+	justify-content: end;
 }
 
 .login__hero::before {
@@ -40,6 +41,9 @@
 	width: min(30vw, 530px);
 	height: auto;
 	margin-bottom: -2rem;
+	position: absolute;
+	left: 0;
+	z-index: -1;
 }
 
 .login__panel {
@@ -76,13 +80,25 @@
 
 @media (max-width: 700px) {
 	.login__hero {
-		flex-direction: column-reverse;
+		flex-direction: column;
 		align-items: flex-start;
 		padding-top: var(--space-24);
+		height: 25vh;
+		justify-content: center;
+		min-height: 140px;
+		.stack {
+			width: 85%;
+		}
 	}
 
 	.login__mascot {
-		width: min(70vw, 320px);
+		width: min(70vw, 220px);
+		position: absolute;
+		right: -50px;
+		z-index: -1;
+		top: auto;
+		left: auto;
+		bottom: 0.5rem;
 	}
 
 	.login__panel {
