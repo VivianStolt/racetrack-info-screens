@@ -1,7 +1,7 @@
 /* 
  *   .input--plain  no styles (login form, radios)
  *   .input--pill   the input itself is a pill with its own border
- *   .input--bare   borderless input, meant to sit inside .input-group
+ *   .input--bare   borderless input, meant to sit inside .input-group (and input-group is supposed to be added for <form>)
  */
 .input {
 	--input-bg: var(--lime-10);
@@ -82,6 +82,7 @@
 	align-items: center;
 	gap: var(--input-group-gap);
 	box-sizing: border-box;
+	max-width: 30rem;
 	height: var(--input-group-height);
 	padding: var(--input-group-padding);
 	border: 2px solid var(--input-group-border);
