@@ -14,11 +14,32 @@ import './FrontDesk.css';
 
 export const FrontDesk = ({ onLogOut }) => {
 	const navigate = useNavigate();
+	const [confirm, setConfirm] = useState(null);
 
 	const handleLogOut = () => {
 		onLogOut();
 		navigate('/');
 	};
+	const handleRemoveSession = () => {
+		socket.emit('front-desk:removeSession', selectedSessionId);
+
+		setSelectedSessionId(null);
+		setConfirm(null);
+		setToastMessage('Session deleted');
+	};
+	const confirmations = {
+		delete: {
+			question: 'Delete post?',
+			description: 'This cannot be undone',
+			onConfirm: handleRemoveSession,
+		},
+		logout: {
+			question: 'Are you sure you want to log out?',
+			description: 'You will be taken back to the staff login.',
+			onConfirm: handleLogOut,
+		},
+	};
+	const current = confirmations[confirm];
 	const [sessions, setSessions] = useState([]);
 	const [toastMessage, setToastMessage] = useState(null);
 	useEffect(() => {
@@ -44,14 +65,6 @@ export const FrontDesk = ({ onLogOut }) => {
 	const closeToast = useCallback(() => {
 		setToastMessage(null);
 	}, []);
-	const [isOpen, setIsOpen] = useState(false);
-	const handleRemoveSession = (id) => {
-		socket.emit('front-desk:removeSession', id);
-
-		setSelectedSessionId(null);
-		setIsOpen(false);
-		setToastMessage('Session deleted');
-	};
 	const [inputError, setInputError] = useState(null);
 	const handleAddDriver = (name) => {
 		socket.emit('front-desk:addDriver', selectedSessionId, name, (response) => {
@@ -80,14 +93,14 @@ export const FrontDesk = ({ onLogOut }) => {
 					width="192"
 					height="79"
 				/>
-				<Button arialabel="Log out" onClick={handleLogOut}>
+				<Button arialabel="Log out" onClick={() => setConfirm('logout')}>
 					Log out
 				</Button>
 			</header>
 			{selectedSession ? (
 				<SessionView
 					session={selectedSession}
-					onOpen={setIsOpen}
+					onConfirm={setConfirm}
 					onAddDriver={handleAddDriver}
 					onRemoveDriver={handleRemoveDriver}
 					onEditDriver={handleEditDriver}
@@ -136,11 +149,11 @@ export const FrontDesk = ({ onLogOut }) => {
 				</Button>
 			</aside>
 			<ConfirmationDialog
-				isOpen={isOpen}
-				question="Are you sure?"
-				description="This action will delete the Session"
-				onConfirm={() => handleRemoveSession(selectedSessionId)}
-				onCancel={() => setIsOpen(false)}
+				confirm={confirm}
+				question={current?.question}
+				description={current?.description}
+				onConfirm={current?.onConfirm}
+				onCancel={() => setConfirm(null)}
 			/>
 			{toastMessage && <Toast onClose={closeToast}>{toastMessage}</Toast>}
 		</main>

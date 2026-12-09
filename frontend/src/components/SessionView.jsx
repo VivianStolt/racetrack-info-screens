@@ -14,7 +14,7 @@ import { ArrowRightIcon } from '../icons/ArrowRightIcon.jsx';
 
 export const SessionView = ({
 	session,
-	onOpen,
+	onConfirm,
 	onAddDriver,
 	onRemoveDriver,
 	onEditDriver,
@@ -127,7 +127,7 @@ export const SessionView = ({
 				</Text>
 				<Button
 					arialabel="Delete session"
-					onClick={() => onOpen(true)}
+					onClick={() => onConfirm('delete')}
 					variant="ghost"
 					icon={<CloseIcon />}
 				/>

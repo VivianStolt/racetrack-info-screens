@@ -4,7 +4,7 @@ import { Text } from './Text.jsx';
 import './Dialog.css';
 
 export const ConfirmationDialog = ({
-	isOpen,
+	confirm,
 	question,
 	description,
 	onConfirm,
@@ -13,9 +13,9 @@ export const ConfirmationDialog = ({
 	const dialogRef = useRef(null);
 	useEffect(() => {
 		const dialog = dialogRef.current;
-		if (isOpen && !dialog.open) dialog.showModal();
-		if (!isOpen && dialog.open) dialog.close();
-	}, [isOpen]);
+		if (confirm && !dialog.open) dialog.showModal();
+		if (!confirm && dialog.open) dialog.close();
+	}, [confirm]);
 	return (
 		<dialog ref={dialogRef} className="dialog" onCancel={onCancel}>
 			<Text Tag="h3" variant="title">
