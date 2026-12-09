@@ -92,9 +92,13 @@ export const FrontDesk = () => {
 					inputError={inputError}
 				/>
 			) : (
-				<Text Tag="section" className="front-desk__empty">
-					<Text Tag="h4">Choose your view</Text>
-					<Text Tag="p">Select one of the sessions below to open up here</Text>
+				<Text Tag="section" className="front-desk__empty card stack stack--sm">
+					<Text Tag="h2" variant="subtitle">
+						Choose your view
+					</Text>
+					<Text Tag="p" variant="body">
+						Select one of the sessions below to open up here
+					</Text>
 				</Text>
 			)}
 			<ConfirmationDialog

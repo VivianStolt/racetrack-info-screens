@@ -1,13 +1,6 @@
 .session-view {
-	display: flex;
-	flex-direction: column;
-	gap: var(--space-24);
-	box-sizing: border-box;
-	width: 100%;
-	padding: var(--space-24) var(--space-16);
-	border-radius: var(--radius-24);
-	background: var(--card-bg);
 	flex: 1;
+	padding-inline: var(--space-16);
 }
 
 .session-view__header {
@@ -22,22 +15,8 @@
 }
 
 .session-view__add-driver {
-	display: flex;
-	flex-direction: column;
-	gap: var(--space-8);
 	width: 24rem;
 	max-width: 100%;
-}
-
-.error-message {
-	width: fit-content;
-	padding: 2px var(--space-8);
-	border-radius: var(--radius-pill);
-	background: var(--error-msg-bg);
-	color: var(--error-msg-text);
-	font-size: var(--f-size-12);
-	font-weight: 600;
-	line-height: 1.24;
 }
 
 .driver-table {
@@ -48,11 +27,7 @@
 .driver-table th {
 	padding: var(--space-8) var(--space-16);
 	border-bottom: 4px solid var(--accent);
-	color: var(--text);
-	font-size: var(--f-size-14);
-	font-weight: 700;
 	text-align: start;
-	text-transform: uppercase;
 }
 
 .driver-table td {

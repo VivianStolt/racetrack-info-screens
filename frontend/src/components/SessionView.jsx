@@ -7,6 +7,7 @@ import { PlusIcon } from '../icons/PlusIcon.jsx';
 import { Button } from './Button.jsx';
 import { Input } from './Input.jsx';
 import { SessionHeader } from './SessionHeader.jsx';
+import { Status } from './Status.jsx';
 import { Text } from './Text.jsx';
 import './SessionView.css';
 import { ArrowRightIcon } from '../icons/ArrowRightIcon.jsx';
@@ -101,10 +102,10 @@ export const SessionView = ({
 		event.target.reset();
 	};
 	return (
-		<Text Tag="section" className="session-view" role="tabpanel">
+		<Text Tag="section" className="session-view card stack" role="tabpanel">
 			<Text Tag="div" className="session-view__header">
 				<SessionHeader session={session} />
-				<Text Tag="div" className="session-view__add-driver">
+				<Text Tag="div" className="session-view__add-driver stack stack--sm">
 					<form className="input-group" onSubmit={handleSubmit}>
 						<Input
 							name="driver"
@@ -122,11 +123,7 @@ export const SessionView = ({
 							icon={<PlusIcon />}
 						/>
 					</form>
-					{inputError && (
-						<Text Tag="span" className="error-message" role="alert">
-							{inputError}
-						</Text>
-					)}
+					<Status variant="danger" role="alert" status={inputError} />
 				</Text>
 				<Button
 					arialabel="Delete session"
@@ -138,10 +135,12 @@ export const SessionView = ({
 			<Text Tag="table" className="driver-table">
 				<Text Tag="thead">
 					<Text Tag="tr">
-						<Text Tag="th" className="driver-table__car">
+						<Text Tag="th" variant="label" className="driver-table__car">
 							Car
 						</Text>
-						<Text Tag="th">Driver name</Text>
+						<Text Tag="th" variant="label">
+							Driver name
+						</Text>
 						<Text Tag="th" className="driver-table__actions">
 							<Text Tag="span" className="visually-hidden">
 								Actions
