@@ -57,6 +57,13 @@
 	--btn-font-size: var(--f-size-24);
 }
 
+.btn--secondary {
+	--btn-bg: var(--card-bg);
+	--btn-bg-hover: var(--lime-10);
+	--btn-text: var(--green);
+	--btn-text-hover: var(--green);
+}
+
 .btn--ghost {
 	--btn-bg: var(--transparent);
 	--btn-bg-hover: var(--lime-40);
@@ -64,4 +71,34 @@
 	--btn-text-hover: var(--green);
 	--btn-border: var(--transparent);
 	--btn-padding: var(--space-4);
+}
+
+.btn--switch {
+	--btn-bg: var(--transparent);
+	--btn-bg-hover: var(--white-40);
+	--btn-text: var(--green);
+	--btn-text-hover: var(--green);
+	--btn-border: var(--transparent);
+	--btn-padding: var(--space-8) var(--space-12);
+	--btn-font-size: var(--f-size-16);
+
+	text-transform: none;
+}
+
+.btn--switch[aria-pressed="true"] {
+	--btn-bg: var(--card-bg);
+	--btn-bg-hover: var(--card-bg);
+	--btn-border: var(--green-60);
+}
+
+.btn-group {
+	display: inline-flex;
+	align-items: center;
+	gap: var(--space-4);
+	width: fit-content;
+	margin: 0;
+	padding: var(--space-4);
+	border: 2px solid var(--green-20);
+	border-radius: var(--radius-pill);
+	background: var(--lime-40);
 }

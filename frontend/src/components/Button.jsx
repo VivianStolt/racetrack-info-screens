@@ -3,8 +3,10 @@ import './Button.css';
  * @param {object} props
  * @param {() => void} [props.onClick]
  * @param {import('react').ReactNode} [props.children]
- * @param {'primary' | 'ghost' | 'secondary'} [props.variant]
+ * @param {'primary' | 'secondary' | 'ghost' | 'switch'} [props.variant]
  * @param {'sm' | 'md' | 'lg'} [props.size]
+ * @param {boolean} [props.selected] for toggles like the switch (sets aria-pressed)
+ * @param {boolean} [props.disabled]
  * @param {string} [props.className]
  * @param {import('react').ReactNode} [props.icon]
  * @param {'button' | 'submit' | 'reset'} [props.type]
@@ -15,6 +17,8 @@ export const Button = ({
 	children = '',
 	variant = 'primary',
 	size = 'md',
+	selected,
+	disabled = false,
 	className = '',
 	icon = null,
 	type = 'button',
@@ -25,8 +29,10 @@ export const Button = ({
 		<button
 			type={type}
 			aria-label={arialabel}
+			aria-pressed={selected}
 			className={classes}
 			onClick={onClick}
+			disabled={disabled}
 		>
 			{icon}
 			{children}
