@@ -4,7 +4,6 @@ import { io } from 'socket.io-client';
 export const socket = io({
 	path: '/socket.io',
 	autoConnect: false,
-	data: {},
 });
 
 export function establishConnection(station, accessKey) {
