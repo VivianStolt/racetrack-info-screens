@@ -1,5 +1,5 @@
 .login {
-	--login-inline: clamp(var(--space-16), 6vw, 7.75rem);
+	--login-inline: var(--space-64);
 
 	display: flex;
 	flex: 1;
@@ -12,12 +12,19 @@
 	position: relative;
 	isolation: isolate;
 	display: flex;
-	align-items: center;
 	gap: var(--login-inline);
 	padding: var(--login-inline);
 	overflow: clip;
 	background: var(--lime-10);
 	justify-content: end;
+	height: min(45vh, 200px);
+	align-items: center;
+}
+
+.login__image-container {
+	position: relative;
+	width: 50%;
+	height: 100%;
 }
 
 .login__hero::before {
@@ -37,13 +44,22 @@
 
 .login__mascot {
 	display: block;
-	flex-shrink: 0;
-	width: min(30vw, 530px);
+	width: min(40vw, 430px);
 	height: auto;
 	margin-bottom: -2rem;
 	position: absolute;
-	left: 0;
+	left: -35px;
 	z-index: -1;
+	bottom: -80px;
+	top: auto;
+}
+
+.login__text {
+	display: flex;
+	flex-direction: column;
+	gap: var(--stack-gap, var(--space-16));
+	--stack-gap: var(--space-8);
+	width: 75%;
 }
 
 .login__panel {
@@ -78,14 +94,12 @@
 	color: var(--green);
 }
 
-@media (max-width: 700px) {
+@media (max-width: 900px) {
 	.login__hero {
-		flex-direction: column;
-		align-items: flex-start;
-		padding-top: var(--space-24);
-		height: 25vh;
+		padding: var(--space-24);
 		justify-content: center;
 		min-height: 140px;
+		flex-direction: row-reverse;
 		.stack {
 			width: 85%;
 		}
@@ -98,7 +112,13 @@
 		z-index: -1;
 		top: auto;
 		left: auto;
-		bottom: 0.5rem;
+		bottom: -1.5rem;
+	}
+	.login__image-container {
+		width: 0;
+	}
+	.login__text {
+		width: 100%;
 	}
 
 	.login__panel {

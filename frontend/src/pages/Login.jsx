@@ -23,14 +23,16 @@ export const Login = ({ onLoggedInStation }) => {
 	return (
 		<main className="login">
 			<header className="login__hero">
-				<img
-					className="login__mascot"
-					src={croco}
-					alt=""
-					width="530"
-					height="354"
-				/>
-				<div className="stack stack--sm">
+				<div className="login__image-container">
+					<img
+						className="login__mascot"
+						src={croco}
+						alt=""
+						width="530"
+						height="354"
+					/>
+				</div>
+				<div className="login__text">
 					<Text Tag="h1" variant="display">
 						{isPublic ? 'Set up a display' : 'Who’s working today'}
 					</Text>
