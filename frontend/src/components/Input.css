@@ -17,6 +17,8 @@
 
 .input .icon {
 	order: -1;
+	height: 1.5em;
+	width: 1.5em;
 }
 
 .input--pill,
