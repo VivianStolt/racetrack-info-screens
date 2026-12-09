@@ -30,7 +30,7 @@ function LoginForm({ onLoggedInStation, thisStation }) {
 			onLoggedInStation(station);
 			navigate(station);
 
-			establishConnection(station);
+			establishConnection(station, formAccessKey);
 		}
 
 		setError(getLoginError(response.status));

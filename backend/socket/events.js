@@ -1,27 +1,53 @@
+import session from 'express-session';
 import { ACCESS_KEYS } from '../config/constants.js';
 import * as frontdesk from '../controllers/frontdesk.js';
 import * as stateManager from '../state.js';
 
 function initConnections(io) {
-	io.on('connection', (socket) => {
+	io.use(async (socket, next) => {
+		if (socket.data.station in ACCESS_KEYS) {
+			try {
+				const accessKey = socket.handshake.auth.accessKey ?? {};
+				const envKeyName = config.ACCESS_KEYS[socket.data.station];
+
+				if (!envKeyName || typeof accessKey !== 'string') {
+					throw new Error('unauthorized');
+				}
+
+				const expectedKey = process.env[envKeyName];
+				if (!expectedKey || accessKey !== expectedKey) {
+					throw new Error('unauthorized');
+				}
+
+				next();
+			} catch {
+				next(new Error('unauthorized'));
+			}
+		}
+
+		next();
+	});
+
+	io.on('connection', (socket, ack) => {
 		socket.join('public');
 
-		registerFrontDesk(io, socket);
-
 		socket.on('setupConnection', (station) => {
-			setupConnection(socket, station);
+			setupConnection(io, socket, station);
 		});
 
 		console.log(`[SERVER]: Client connected: ${socket.id}`);
 	});
 }
 
-function setupConnection(socket, station) {
-	if (station in ACCESS_KEYS) {
+function setupConnection(io, socket, station) {
+	socket.data.station = station;
+
+	if (socket.data.station in ACCESS_KEYS) {
 		socket.join('private');
 	}
 
-	socket.data = { station: station };
+	registerFrontDesk(io, socket);
+
 	console.log(`[SERVER]: ${socket.id} connected to ${station}`);
 }
 
