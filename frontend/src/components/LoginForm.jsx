@@ -43,24 +43,26 @@ export const LoginForm = ({ onLoggedInStation, thisStation = null }) => {
 	return (
 		<form className="stack" onSubmit={handleSubmit}>
 			{!thisStation && <StationRadio stations={STATIONS} />}
-			<div className="input-group">
-				<Input
-					type="password"
-					name="accessKey"
-					variant="bare"
-					placeholder="Access Key"
-					hideLabel
-				>
-					Access Key
-				</Input>
-				<Button
-					arialabel="Log in"
-					variant="ghost"
-					type="submit"
-					icon={<ArrowRightIcon />}
-				/>
+			<div className="stack stack--sm">
+				<div className="input-group">
+					<Input
+						type="password"
+						name="accessKey"
+						variant="bare"
+						placeholder="Access Key"
+						hideLabel
+					>
+						Access Key
+					</Input>
+					<Button
+						arialabel="Log in"
+						variant="ghost"
+						type="submit"
+						icon={<ArrowRightIcon />}
+					/>
+				</div>
+				<Status variant="danger" role="alert" status={error} />
 			</div>
-			<Status variant="danger" role="alert" status={error} />
 		</form>
 	);
 };
