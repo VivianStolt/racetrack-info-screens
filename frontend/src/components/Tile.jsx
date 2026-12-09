@@ -1,13 +1,13 @@
 import './Tile.css';
 
 /**
- * Large clickable card. Use it for session tabs, race mode cards and car buttons.
- *
  * @param {object} props
  * @param {import('react').ReactNode} [props.children]
  * @param {() => void} [props.onClick]
- * @param {'tab' | 'radio'} [props.role] tab = opens a view, radio = picks one option
+ * @param {string} [props.href]
+ * @param {'tab' | 'radio'} [props.role]
  * @param {boolean} [props.selected]
+ * @param {'default' | 'outline'} [props.variant]
  * @param {'sm' | 'md' | 'lg'} [props.size]
  * @param {'start' | 'center'} [props.align]
  * @param {boolean} [props.disabled]
@@ -17,15 +17,17 @@ import './Tile.css';
 export const Tile = ({
 	children,
 	onClick = void 0,
+	href,
 	role,
 	selected = false,
+	variant = 'default',
 	size = 'md',
 	align = 'start',
 	disabled = false,
 	className = '',
 	arialabel,
 }) => {
-	const classes = `tile tile--${size} tile--align-${align} ${selected ? 'tile--selected' : ''} ${className}`;
+	const classes = `tile tile--${variant} tile--${size} tile--align-${align} ${selected ? 'tile--selected' : ''} ${className}`;
 
 	const selectedAttribute =
 		role === 'tab'
@@ -33,6 +35,14 @@ export const Tile = ({
 			: role === 'radio'
 				? { 'aria-checked': selected }
 				: {};
+
+	if (href) {
+		return (
+			<a href={href} className={classes} aria-label={arialabel}>
+				{children}
+			</a>
+		);
+	}
 
 	return (
 		<button

@@ -1,16 +1,15 @@
 .tile {
 	--tile-bg: var(--card-bg);
 	--tile-bg-hover: var(--grey);
+	--tile-bg-selected: var(--tile-bg);
 	--tile-border: var(--border);
-	--tile-border-hover: var(--green);
 	--tile-border-selected: var(--accent);
 	--tile-text: var(--text);
 	--tile-padding: var(--space-16);
 	--tile-radius: var(--radius-16);
 	--tile-gap: var(--space-8);
-	--tile-font-size: var(--f-size-16);
-	--tile-font-weight: 400;
 
+	position: relative;
 	display: flex;
 	flex-direction: column;
 	justify-content: center;
@@ -24,8 +23,7 @@
 	background: var(--tile-bg);
 	color: var(--tile-text);
 	font: inherit;
-	font-size: var(--tile-font-size);
-	font-weight: var(--tile-font-weight);
+	text-decoration: none;
 	cursor: pointer;
 	transition:
 		background 0.3s ease,
@@ -34,21 +32,23 @@
 
 .tile:hover:not(:disabled) {
 	background: var(--tile-bg-hover);
-	scale: 0.999;
 }
 
-.tile:focus-visible {
+.tile:focus-visible,
+.tile:has(> input:focus-visible) {
 	outline: 3px solid var(--green);
 	outline-offset: 2px;
+}
+
+.tile > input[type="radio"] {
+	position: absolute;
+	opacity: 0;
+	pointer-events: none;
 }
 
 .tile:disabled {
 	cursor: not-allowed;
 	opacity: 0.5;
-}
-
-.tile--selected {
-	--tile-border: var(--tile-border-selected);
 }
 
 .tile--align-start {
@@ -68,6 +68,25 @@
 
 .tile--lg {
 	--tile-padding: var(--space-32);
-	--tile-font-size: var(--f-size-64);
-	--tile-font-weight: 700;
+	--tile-radius: var(--radius-20);
+	--tile-gap: var(--space-16);
+}
+
+.tile--outline {
+	--tile-border: var(--green-60);
+	--tile-border-selected: var(--green);
+	--tile-bg-selected: var(--accent-bg);
+	--tile-bg-hover: var(--accent-bg);
+}
+
+.tile--selected,
+.tile:has(> input:checked) {
+	--tile-border: var(--tile-border-selected);
+	--tile-bg: var(--tile-bg-selected);
+}
+
+.tile-grid {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(min(14rem, 100%), 1fr));
+	gap: var(--space-24);
 }
