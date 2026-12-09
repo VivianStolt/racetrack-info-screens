@@ -106,7 +106,7 @@ export const SessionView = ({
 			<Text Tag="div" className="session-view__header">
 				<SessionHeader session={session} />
 				<Text Tag="div" className="session-view__add-driver stack stack--sm">
-					<form className="input-group" onSubmit={handleSubmit}>
+					<form className="input-group fill" onSubmit={handleSubmit}>
 						<Input
 							name="driver"
 							variant="bare"

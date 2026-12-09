@@ -173,6 +173,10 @@ label {
 	font-size: 2.5rem;
 }
 
+.fill {
+	width: 100%;
+}
+
 .stack {
 	display: flex;
 	flex-direction: column;

@@ -110,6 +110,7 @@
 @media (max-width: 900px) {
 	.session-view__header {
 		flex-wrap: wrap;
+		padding: 0 var(--space-8);
 	}
 
 	.session-view__header > .session-header {

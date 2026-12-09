@@ -58,6 +58,9 @@
 			"top"
 			"view"
 			"sessions";
+		height: auto;
+		min-height: 100vh;
+		grid-template-rows: auto auto auto;
 	}
 
 	.front-desk__logo {
