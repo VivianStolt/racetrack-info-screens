@@ -1,4 +1,3 @@
-import session from 'express-session';
 import { ACCESS_KEYS, WRONG_KEY_DELAY_MS } from '../config/constants.js';
 import * as frontdesk from '../controllers/frontdesk.js';
 import * as stateManager from '../state.js';
@@ -14,7 +13,7 @@ function initConnections(io) {
 		return next(new Error('unauthorized'));
 	});
 
-	io.on('connection', (socket, ack) => {
+	io.on('connection', (socket) => {
 		socket.join('public');
 
 		socket.on('error', (err) => {
