@@ -31,9 +31,11 @@ function initConnections(io) {
 }
 
 function setupConnection(io, socket) {
-	const station = socket.handshake.auth.station;
+	const station = socket.handshake.auth?.station;
 
-	if (station in ACCESS_KEYS) {
+	if (typeof station !== 'string') return;
+
+	if (!Object.hasOwn(ACCESS_KEYS, station)) {
 		socket.join('private');
 	}
 
