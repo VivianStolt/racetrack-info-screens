@@ -1,6 +1,8 @@
 const state = {
-	raceMode: 'safe',
+	raceMode: 'danger',
 	timeLeft: 0,
+	raceStatus: 'waiting',
+	currentSession: null,
 	sessions: [],
 };
 
