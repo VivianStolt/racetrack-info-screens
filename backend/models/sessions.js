@@ -10,5 +10,6 @@ export class Driver {
 	constructor(name, carID) {
 		this.name = name;
 		this.car = carID;
+		this.laps = [];
 	}
 }

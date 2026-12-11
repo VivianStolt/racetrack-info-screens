@@ -34,6 +34,12 @@ export function editDriver(session, driver, newName) {
 	session.drivers[index].name = newName;
 }
 
+export function addLap(session, driver) {
+	const index = session.drivers.indexOf(driver);
+
+	session.drivers[index].laps.push(Date.now());
+}
+
 export function getSessionById(id) {
 	const index = state.sessions.findIndex((session) => session.id === id);
 	if (index === -1) {

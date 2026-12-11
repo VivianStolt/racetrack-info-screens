@@ -1,5 +1,6 @@
 import { ACCESS_KEYS } from '../config/constants.js';
 import * as frontdesk from '../controllers/frontdesk.js';
+import * as laplinetracker from '../controllers/laplinetracker.js';
 import * as stateManager from '../state.js';
 
 function initConnections(io) {
@@ -7,6 +8,7 @@ function initConnections(io) {
 		socket.join('public');
 
 		registerFrontDesk(io, socket);
+		registerLapLineTracker(io, socket);
 
 		socket.on('setupConnection', (station) => {
 			setupConnection(socket, station);
@@ -41,9 +43,6 @@ function onRequest(socket, event, handler) {
 }
 
 function registerFrontDesk(io, socket) {
-	onRequest(socket, 'state:get', () => {
-		io.to('public').emit('state:change', stateManager.getState());
-	});
 	onRequest(socket, 'front-desk:addSession', () => {
 		frontdesk.addSession();
 
@@ -70,6 +69,14 @@ function registerFrontDesk(io, socket) {
 
 	onRequest(socket, 'front-desk:editDriver', (sessionId, driverId, newName) => {
 		frontdesk.editDriver(sessionId, driverId, newName);
+
+		io.to('public').emit('state:change', stateManager.getState());
+	});
+}
+
+function registerLapLineTracker(io, socket) {
+	onRequest(socket, 'laplinetracker:addLap', (driverId) => {
+		laplinetracker.addLap(driverId);
 
 		io.to('public').emit('state:change', stateManager.getState());
 	});
