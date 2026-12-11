@@ -1,0 +1,14 @@
+.next-race {
+	box-sizing: border-box;
+	width: 100%;
+	min-height: 100svh;
+	padding: var(--space-16);
+	background: var(--bg);
+	color: var(--text);
+}
+
+.next-race__tables {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(20rem, 1fr));
+	gap: var(--space-16);
+}

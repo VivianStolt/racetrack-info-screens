@@ -79,6 +79,16 @@
 - **Asked:** Asked help with css writing
 - **Kept:** FrontDesk.css, SessionView.css, SessionHeader.css, Tile.css. Button.css and index.css were my own and then felt I am not learning much new things anymore.
 
+#### Race flow, start race
+
+- **Asked:** Onboard me to the sockets, what to consider and guide me as `race-control:start` being the example from where I can continue.
+- **Kept:**
+  - state fields `raceStatus` and `currentSession`
+  - example event `race-control:start`
+  - the server only accepts `race-control:start` from a socket logged in to `/race-control`.
+- **Asked:** The looks of `Table` and `List`
+- **Kept:** `variant` props (`screen`, `drivers`), `Table.css`, `List.css`, `NextRace.css` and the `--row-stripe` token.
+
 }
 
 - **Who:** Joonatan {
@@ -91,4 +101,4 @@
 - **Asked:** about try catch block in socket event handler
 - **Kept:** nothing
 - **Rejected:** gave stricter syntax that is unnecessary and some random tips that were out of scope
-}
+  }
