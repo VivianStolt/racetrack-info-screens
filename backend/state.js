@@ -1,3 +1,5 @@
+import { RACE_DURATION_MS } from './config/constants.js';
+
 const state = {
 	raceMode: 'danger',
 	timeLeft: 0,
@@ -60,4 +62,11 @@ export function getDriverById(sessionId, driverId) {
 	}
 
 	return session.drivers[driverIndex];
+}
+
+export function startRace() {
+	state.currentSession = state.sessions.shift();
+	state.raceMode = 'safe';
+	state.raceStatus = 'running';
+	state.timeLeft = RACE_DURATION_MS;
 }

@@ -1,5 +1,6 @@
 import { ACCESS_KEYS } from '../config/constants.js';
 import * as frontdesk from '../controllers/frontdesk.js';
+import * as racecontrol from '../controllers/racecontrol.js';
 import * as stateManager from '../state.js';
 
 function initConnections(io) {
@@ -7,6 +8,7 @@ function initConnections(io) {
 		socket.join('public');
 
 		registerFrontDesk(io, socket);
+		registerRaceControl(io, socket);
 
 		socket.on('setupConnection', (station) => {
 			setupConnection(socket, station);
@@ -70,6 +72,17 @@ function registerFrontDesk(io, socket) {
 
 	onRequest(socket, 'front-desk:editDriver', (sessionId, driverId, newName) => {
 		frontdesk.editDriver(sessionId, driverId, newName);
+
+		io.to('public').emit('state:change', stateManager.getState());
+	});
+}
+
+function registerRaceControl(io, socket) {
+	onRequest(socket, 'race-control:start', () => {
+		if (socket.data.station !== '/race-control') {
+			throw new Error('Not allowed');
+		}
+		racecontrol.startRace();
 
 		io.to('public').emit('state:change', stateManager.getState());
 	});
