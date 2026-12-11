@@ -29,7 +29,7 @@ export const FrontDesk = ({ onLogOut }) => {
 	};
 	const confirmations = {
 		delete: {
-			question: 'Delete post?',
+			question: 'Delete session?',
 			description: 'This cannot be undone',
 			onConfirm: handleRemoveSession,
 		},
@@ -48,7 +48,6 @@ export const FrontDesk = ({ onLogOut }) => {
 		};
 
 		socket.on('state:change', getSessions);
-		socket.emit('state:get');
 
 		return () => {
 			socket.off('state:change', getSessions);
