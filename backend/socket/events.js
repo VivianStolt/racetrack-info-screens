@@ -1,29 +1,51 @@
-import { ACCESS_KEYS } from '../config/constants.js';
+import { ACCESS_KEYS, WRONG_KEY_DELAY_MS } from '../config/constants.js';
 import * as frontdesk from '../controllers/frontdesk.js';
 import * as racecontrol from '../controllers/racecontrol.js';
 import * as stateManager from '../state.js';
+import { authenticate } from './auth.js';
 
 function initConnections(io) {
+	io.use(async (socket, next) => {
+		if (authenticate(socket)) {
+			return next();
+		}
+
+		await new Promise((resolve) => setTimeout(resolve, WRONG_KEY_DELAY_MS));
+		return next(new Error('unauthorized'));
+	});
+
 	io.on('connection', (socket) => {
 		socket.join('public');
+		onRequest(socket, 'state:get', () => {
+			io.to('public').emit('state:change', stateManager.getState());
+		});
 
-		registerFrontDesk(io, socket);
-		registerRaceControl(io, socket);
-
-		socket.on('setupConnection', (station) => {
-			setupConnection(socket, station);
+		socket.on('setupConnection', () => {
+			setupConnection(io, socket);
 		});
 
 		console.log(`[SERVER]: Client connected: ${socket.id}`);
 	});
 }
 
-function setupConnection(socket, station) {
-	if (station in ACCESS_KEYS) {
+function setupConnection(io, socket) {
+	const station = socket.handshake.auth?.station;
+
+	if (typeof station !== 'string') return;
+
+	if (Object.hasOwn(ACCESS_KEYS, station)) {
 		socket.join('private');
 	}
 
-	socket.data = { station: station };
+	switch (station) {
+		case '/front-desk':
+			registerFrontDesk(io, socket);
+			break;
+		case '/race-control':
+			registerRaceControl(io, socket);
+			break;
+	}
+
 	console.log(`[SERVER]: ${socket.id} connected to ${station}`);
 }
 
@@ -43,9 +65,6 @@ function onRequest(socket, event, handler) {
 }
 
 function registerFrontDesk(io, socket) {
-	onRequest(socket, 'state:get', () => {
-		io.to('public').emit('state:change', stateManager.getState());
-	});
 	onRequest(socket, 'front-desk:addSession', () => {
 		frontdesk.addSession();
 
@@ -79,9 +98,6 @@ function registerFrontDesk(io, socket) {
 
 function registerRaceControl(io, socket) {
 	onRequest(socket, 'race-control:start', () => {
-		if (socket.data.station !== '/race-control') {
-			throw new Error('Not allowed');
-		}
 		racecontrol.startRace();
 
 		io.to('public').emit('state:change', stateManager.getState());
