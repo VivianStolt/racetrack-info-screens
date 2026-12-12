@@ -1,6 +1,8 @@
 import * as stateManager from '../state.js';
 
-export function startRace() {
+let timer = null;
+
+export function startRace(onTick) {
 	const currentState = stateManager.getState();
 	if (currentState.raceStatus === 'running') {
 		throw new Error(
@@ -11,4 +13,12 @@ export function startRace() {
 		throw new Error(`There are currently no sessions in the queue.`);
 	}
 	stateManager.startRace();
+	timer = setInterval(() => {
+		stateManager.tick();
+		if (currentState.timeLeft === 0) {
+			stateManager.finishRace();
+			clearInterval(timer);
+		}
+		onTick();
+	}, 1000);
 }

@@ -98,7 +98,9 @@ function registerFrontDesk(io, socket) {
 
 function registerRaceControl(io, socket) {
 	onRequest(socket, 'race-control:start', () => {
-		racecontrol.startRace();
+		racecontrol.startRace(() =>
+			io.to('public').emit('state:change', stateManager.getState()),
+		);
 
 		io.to('public').emit('state:change', stateManager.getState());
 	});

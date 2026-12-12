@@ -70,3 +70,11 @@ export function startRace() {
 	state.raceStatus = 'running';
 	state.timeLeft = RACE_DURATION_MS;
 }
+
+export function tick() {
+	state.timeLeft = Math.max(0, state.timeLeft - 1000);
+}
+
+export function finishRace() {
+	state.raceMode = 'finish';
+}

@@ -88,6 +88,9 @@
   - the server only accepts `race-control:start` from a socket logged in to `/race-control`.
 - **Asked:** The looks of `Table` and `List`
 - **Kept:** `variant` props (`screen`, `drivers`), `Table.css`, `List.css`, `NextRace.css` and the `--row-stripe` token.
+- **Asked:** Teach how to update the countdown.
+- **Kept:**
+  - The use of setInterval and how to update the state inside it everytime with a callback function that comes from the events.js
 
 }
 
