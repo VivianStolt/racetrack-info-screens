@@ -4,11 +4,11 @@ import { ConfirmationDialog } from '../components/ConfirmationDialog.jsx';
 import { List } from '../components/List.jsx';
 import { Status } from '../components/Status.jsx';
 import { Text } from '../components/Text.jsx';
-import { handleStatus } from '../config/utils';
+import { formatTime, handleStatus } from '../config/utils';
 import { socket } from '../socket';
 
 export const RaceControl = () => {
-	const [state, setState] = useState({ sessions: [], raceStatus: 'waiting' });
+	const [state, setState] = useState(null);
 	useEffect(() => {
 		const getState = (state) => {
 			setState(state);
@@ -21,7 +21,7 @@ export const RaceControl = () => {
 			socket.off('state:change', getState);
 		};
 	}, []);
-	const sessions = state.sessions;
+	const sessions = state?.sessions ?? [];
 	const nextRace = sessions[0];
 	const [error, setError] = useState(null);
 	const handleStartSession = () => {
@@ -42,8 +42,10 @@ export const RaceControl = () => {
 	const statuses = handleStatus(sessions, nextRace?.id, state).map((status) => (
 		<Status key={status.id} status={status.status} />
 	));
+	const countDown = formatTime(state?.timeLeft);
 	return (
 		<main className="race-control">
+			<Text Tag="h1">{countDown}</Text>
 			{nextRace ? (
 				<>
 					<Text Tag="h3">{nextRace.name}</Text>
@@ -65,7 +67,7 @@ export const RaceControl = () => {
 			) : (
 				<Text Tag="p">No upcoming sessions</Text>
 			)}
-			{state.raceStatus !== 'running' ? (
+			{state?.raceStatus !== 'running' ? (
 				<>
 					<Button
 						arialabel="Start race"
